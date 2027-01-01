@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8ee">
+<title>宝宝成长乐园｜真实世界启蒙游戏</title>
+<style>
+:root{--ink:#283449;--muted:#738096;--cream:#fff8ee;--line:#eee8df;--coral:#ff947f;--peach:#ffe5d9;--blue:#e6f2ff;--green:#e6f6e8;--yellow:#fff1c8;--lav:#f0eaff;--shadow:0 8px 24px rgba(59,66,83,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#fff9f0 0,#f6f8ff 60%,#fff 100%);color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #ff9d7c;outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:18px 18px 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:17px;background:#ffe6c9;display:grid;place-items:center;font-size:28px;box-shadow:0 4px 0 #f1d6b7}
+.brand h1{font-size:clamp(19px,4vw,25px);margin:0;font-weight:950;letter-spacing:-.5px}.brand p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.header-actions{display:flex;gap:8px}.soft-btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:99px;padding:10px 14px;font-weight:800;box-shadow:0 3px 0 #eee9e2}
+.hero{margin:22px 0 18px;border-radius:28px;padding:clamp(18px,4vw,30px);background:linear-gradient(115deg,#ffe4d9,#fff0c9 58%,#e9f4ff);display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}
+.hero-copy{max-width:620px}.eyebrow{font-size:12px;font-weight:900;letter-spacing:1px;color:#9a6a57}.hero h2{font-size:clamp(25px,5vw,39px);line-height:1.16;margin:8px 0}.hero p{color:#6d7180;line-height:1.65;margin:0;font-size:14px}.bear{font-size:clamp(65px,14vw,110px);filter:drop-shadow(0 8px 4px #c9a68a55);transform:rotate(5deg)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:24px 2px 12px}.section-head h3{margin:0;font-size:20px}.section-head span{font-size:12px;color:var(--muted)}
+.ages{display:flex;gap:8px;overflow:auto;padding:2px 2px 7px;scrollbar-width:none}.ages::-webkit-scrollbar{display:none}.age{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 15px;font-size:13px;font-weight:850;color:#657087}.age.active{background:#35445f;color:white;border-color:#35445f}
+.stats{display:flex;gap:10px;margin:12px 0}.stat{flex:1;background:#fff;border:1px solid #f0ece6;border-radius:17px;padding:12px 14px;box-shadow:var(--shadow)}.stat b{display:block;font-size:19px}.stat small{color:var(--muted);font-size:11px}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.game-card{background:white;border:1px solid #f0ece6;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);text-align:left;color:var(--ink);padding:0;transition:transform .15s,box-shadow .15s}.game-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #434b6018}.game-photo{height:132px;position:relative;background:#edf1f5;overflow:hidden}.game-photo img{width:100%;height:100%;object-fit:cover;display:block}.game-photo .emoji-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#fff1df,#e8f2ff)}.game-info{padding:12px 13px 14px}.game-info b{display:block;font-size:15px}.game-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.45}.game-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.age-tag{font-size:10px;font-weight:900;color:#6b7183;background:#f2f4f8;border-radius:99px;padding:5px 8px}.go{font-size:12px;font-weight:900;color:#e57d67}
+.workspace{display:none;margin-top:20px;background:white;border:1px solid #eee9e3;border-radius:28px;padding:clamp(15px,3vw,25px);box-shadow:var(--shadow)}.workspace.show{display:block}.work-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{border:0;background:#f3f5f9;border-radius:99px;padding:9px 13px;font-size:12px;font-weight:850;color:#58657b}.badge{border-radius:99px;background:#fff1dc;color:#986c37;padding:7px 11px;font-size:11px;font-weight:900}
+.workspace h3{font-size:clamp(21px,4vw,28px);margin:17px 0 5px}.desc{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.question{margin:18px 0 15px;border-radius:22px;background:#f5f8ff;padding:18px;text-align:center}.question .qphoto{width:min(230px,58vw);height:150px;margin:0 auto 10px;border-radius:18px;overflow:hidden;background:#e7edf4}.question img{width:100%;height:100%;object-fit:cover}.question strong{font-size:19px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.option{border:2px solid #edf0f5;border-radius:18px;background:#fff;padding:7px;min-width:0;color:var(--ink);box-shadow:0 3px 0 #edf0f5}.option img{width:100%;height:clamp(84px,16vw,130px);object-fit:cover;border-radius:12px;display:block}.option span{display:block;font-weight:850;font-size:13px;padding:8px 2px 4px}.option.correct{border-color:#7dc991;background:#effaf1}.option.wrong{border-color:#f0a38f;background:#fff3ef}
+.feedback{min-height:30px;text-align:center;font-weight:900;color:#399365;margin:14px 0 3px}.work-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}.primary{border:0;background:#ffcf7a;color:#574323;border-radius:99px;padding:12px 20px;font-weight:950;box-shadow:0 4px 0 #edb85c}.secondary{border:0;background:#eef2f8;color:#536078;border-radius:99px;padding:12px 17px;font-weight:850}
+.parent-box{margin-top:18px;border-radius:20px;background:#eaf5ff;padding:15px 17px;color:#52677e;font-size:12px;line-height:1.65}.parent-box b{font-size:13px;color:#354b66}.parent-box.hidden{display:none}
+.parent-panel{display:none;margin-top:18px;border:1px solid #e7eaf0;background:#fff;border-radius:20px;padding:16px}.parent-panel.show{display:block}.parent-panel h4{margin:0 0 8px}.parent-panel p{font-size:12px;color:var(--muted);line-height:1.65;margin:5px 0}
+.footer{text-align:center;color:#98a0ad;font-size:11px;line-height:1.7;margin:24px auto 0;max-width:680px}
+@media(max-width:850px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}.game-photo{height:120px}}
+@media(max-width:560px){.wrap{padding:13px 12px 32px}.hero{margin-top:16px}.bear{font-size:61px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-photo{height:115px}.stats{gap:7px}.stat{padding:10px}.option img{height:90px}.header-actions .soft-btn{padding:9px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">🌈</div><div><h1>宝宝成长乐园</h1><p>真实世界启蒙 · 一起发现小小惊喜</p></div></div>
+ <div class="header-actions"><button class="soft-btn" id="soundToggle">🔊 语音开</button><button class="soft-btn" id="parentToggle">👨‍👩‍👧 家长中心</button></div>
+</header>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">BABY WONDER WORLD</div><h2>每一次探索，<br>都是成长的小星星 ✨</h2><p>用真实世界的照片，认识动物、食物和身边的事物。没有考试，也不着急，陪宝宝慢慢发现。</p></div>
+ <div class="bear">🐻</div>
+</section>
+<div class="section-head"><h3>选择宝宝年龄</h3><span>按发展阶段挑选活动</span></div>
+<div class="ages" id="ages">
+ <button class="age active" data-age="1">1～2岁 · 感知探索</button><button class="age" data-age="2">2～3岁 · 认知启蒙</button><button class="age" data-age="3">3～4岁 · 逻辑发现</button><button class="age" data-age="4">4～5岁 · 思维进阶</button><button class="age" data-age="5">5～6岁 · 综合挑战</button>
+</div>
+<div class="stats"><div class="stat"><b id="played">0</b><small>今天体验次数</small></div><div class="stat"><b id="stars">⭐ 0</b><small>今天收获星星</small></div><div class="stat"><b>12</b><small>启蒙小游戏</small></div></div>
+<div class="section-head"><h3 id="listTitle">适合现在的小游戏</h3><span>点选卡片开始</span></div>
+<div class="games" id="games"></div>
+<section class="workspace" id="workspace">
+ <div class="work-top"><button class="back" id="back">← 返回游戏乐园</button><span class="badge" id="gameAge">1～2岁</span></div>
+ <h3 id="gameTitle">动物朋友</h3><p class="desc" id="gameDesc">看一看，找到一样的图片。</p>
+ <div class="question"><div class="qphoto"><img id="targetImg" alt="目标照片"></div><strong id="prompt">小猫在哪里？</strong></div>
+ <div class="options" id="options"></div><div class="feedback" id="feedback">选一个你觉得对的图片吧！</div>
+ <div class="work-actions"><button class="secondary" id="hear">🔊 听一听</button><button class="primary" id="next">下一题 ➜</button></div>
+ <div class="parent-box" id="tip"><b>👨‍👩‍👧 亲子小提示</b><br>先给宝宝一点观察时间。可以一起说出图片名称，模仿声音或指一指真实物品。答错也没关系，鼓励探索比答对更重要。</div>
+</section>
+<section class="parent-panel" id="parentPanel"><h4>👨‍👩‍👧 家长中心</h4><p>本网站不设置排名、倒计时或失败惩罚。游戏次数与星星只保存在当前设备浏览器中，不会上传到服务器。</p><p><b>陪玩建议：</b>1～2岁每次短时间体验，家长在旁边共同命名、指认和模仿；也可以关掉屏幕，去家里或户外找一找真实物品。</p><p><b>照片说明：</b>卡片使用 Unsplash 摄影图片链接，需要联网加载；若图片暂时无法显示，请检查网络。</p><p><b>隐私：</b>当前版本不要求注册，不收集宝宝姓名、照片或个人资料。</p></section>
+<div class="footer">宝宝成长乐园 · 第一版体验版<br>游戏用于亲子启蒙和共同探索，不是智力测验，也不能替代真实玩耍、阅读与交流。</div>
+</div>
+<script>
+const photo=(id,w=800)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
+const bank={
+ animals:[
+  {name:"小猫",emoji:"🐱",img:photo("photo-1573865526739-10659fec78a5")},
+  {name:"小狗",emoji:"🐶",img:photo("photo-1552053831-71594a27632d")},
+  {name:"兔子",emoji:"🐰",img:photo("photo-1585110396000-c9ffd4e4b308")},
+  {name:"大象",emoji:"🐘",img:photo("photo-1564760055775-d63b17a55c44")},
+  {name:"熊猫",emoji:"🐼",img:photo("photo-1564349683136-77e08dba1ef7")},
+  {name:"狮子",emoji:"🦁",img:photo("photo-1546182990-dffeafbe841d")},
+  {name:"鸭子",emoji:"🦆",img:photo("photo-1555852095-64e7428df0fa")},
+  {name:"马",emoji:"🐴",img:photo("photo-1553284965-83fd3e82fa5a")}
+ ],
+ fruits:[
+  {name:"苹果",emoji:"🍎",img:photo("photo-1560806887-1e4cd0b6cbd6")},
+  {name:"香蕉",emoji:"🍌",img:photo("photo-1571771894821-ce9b6c11b08e")},
+  {name:"草莓",emoji:"🍓",img:photo("photo-1464965911861-746a04b4bca6")},
+  {name:"橙子",emoji:"🍊",img:photo("photo-1547514701-42782101795e")},
+  {name:"西瓜",emoji:"🍉",img:photo("photo-1519996529931-28324d7a630e")},
+  {name:"葡萄",emoji:"🍇",img:photo("photo-1537640538966-79f369143f8f")}
+ ],
+ transport:[
+  {name:"汽车",emoji:"🚗",img:photo("photo-1503376780353-7e6692767b70")},
+  {name:"火车",emoji:"🚆",img:photo("photo-1474487548417-781cb71495f3")},
+  {name:"飞机",emoji:"✈️",img:photo("photo-1436491865332-7a61a109cc05")},
+  {name:"轮船",emoji:"🚢",img:photo("photo-1494783367193-149034c05e8f")}
+ ],
+ objects:[
+  {name:"球",emoji:"⚽",img:photo("photo-1574629810360-7efbbe195018")},
+  {name:"书",emoji:"📚",img:photo("photo-1507842217343-583bb7270b66")},
+  {name:"鞋子",emoji:"👟",img:photo("photo-1542291026-7eec264c27ff")},
+  {name:"杯子",emoji:"🥤",img:photo("photo-1514228742587-6b1558f4f6f0")}
+ ]
+};
+const games=[
+ {id:"animal",title:"动物朋友",desc:"认识常见动物，找到相同的小伙伴。",age:1,kind:"animals",cover:bank.animals[3],tip:"说出动物名称，也可以模仿它的叫声。"},
+ {id:"fruit",title:"水果认一认",desc:"看看真实水果，认识颜色和名称。",age:1,kind:"fruits",cover:bank.fruits[2],tip:"如果家里有同样的水果，可以拿出来让宝宝摸一摸、闻一闻。"},
+ {id:"same",title:"找相同图片",desc:"观察目标照片，找到一模一样的图片。",age:1,kind:"animals",cover:bank.animals[0],tip:"先从两张图开始也可以，帮助宝宝慢慢观察。"},
+ {id:"vehicle",title:"交通工具",desc:"认识汽车、火车和飞机。",age:2,kind:"transport",cover:bank.transport[0],tip:"一起说说交通工具在哪里见过、它们怎么移动。"},
+ {id:"home",title:"生活用品",desc:"认识家里常见的东西。",age:2,kind:"objects",cover:bank.objects[1],tip:"玩完后可以在家里找一找真实物品。"},
+ {id:"color",title:"颜色小侦探",desc:"从真实照片中找出指定颜色。",age:2,kind:"fruits",cover:bank.fruits[0],tip:"说颜色时可以联系衣服、玩具或周围环境。"},
+ {id:"bigsmall",title:"大和小",desc:"比较物品大小，建立初步概念。",age:3,kind:"animals",cover:bank.animals[4],tip:"用两件真实玩具比较大小，比屏幕练习更直观。"},
+ {id:"memory",title:"记忆翻翻看",desc:"记住图片位置，再找出相同的伙伴。",age:3,kind:"fruits",cover:bank.fruits[3],tip:"刚开始只放两组图片，熟悉后再增加。"},
+ {id:"sort",title:"分类小能手",desc:"把动物、水果和物品分分类。",age:3,kind:"objects",cover:bank.objects[0],tip:"请宝宝说说为什么把它们放在一起。"},
+ {id:"count",title:"数一数",desc:"从一开始认识数量和多少。",age:4,kind:"fruits",cover:bank.fruits[1],tip:"数数时用手指逐个点，避免只背数字。"},
+ {id:"sequence",title:"观察与规律",desc:"发现图片排列中的简单规律。",age:4,kind:"transport",cover:bank.transport[1],tip:"先让孩子说出自己发现的规律，再给提示。"},
+ {id:"story",title:"看图说一说",desc:"观察照片，讲讲发生了什么。",age:5,kind:"animals",cover:bank.animals[1],tip:"没有标准答案，鼓励孩子表达自己的想法。"}
+];
+let selectedAge=1,currentGame=null,round=0,answered=false,voice=true,played=Number(localStorage.getItem("bw_played")||0),stars=Number(localStorage.getItem("bw_stars")||0);
+const $=id=>document.getElementById(id);
+function safeImg(item){return `<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.emoji-fallback').style.display='grid'"><div class="emoji-fallback" style="display:none">${item.emoji}</div>`}
+function speak(t){if(!voice||!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.82;speechSynthesis.speak(u)}
+function renderStats(){$("played").textContent=played;$("stars").textContent="⭐ "+stars}
+function renderGames(){ $("games").innerHTML="";let shown=games.filter(x=>x.age<=selectedAge);shown.forEach(g=>{let b=document.createElement("button");b.className="game-card";b.innerHTML=`<div class="game-photo">${safeImg(g.cover)}</div><div class="game-info"><b>${g.cover.emoji} ${g.title}</b><small>${g.desc}</small><div class="game-meta"><span class="age-tag">${g.age===1?"1～2岁":g.age===2?"2～3岁":g.age===3?"3～4岁":g.age===4?"4～5岁":"5～6岁"}</span><span class="go">开始玩 →</span></div></div>`;b.addEventListener("click",()=>startGame(g));$("games").appendChild(b)});$("listTitle").textContent=selectedAge===1?"适合现在的小游戏":"成长探索 · 已开放活动"}
+function startGame(g){currentGame=g;round=0;answered=false;$("workspace").classList.add("show");$("workspace").scrollIntoView({behavior:"smooth",block:"start"});nextRound()}
+function nextRound(){if(!currentGame)return;answered=false;let pool=bank[currentGame.kind];let target=pool[Math.floor(Math.random()*pool.length)];let opts=[target,...pool.filter(x=>x!==target).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);currentGame.target=target;currentGame.opts=opts;$("gameTitle").textContent=currentGame.title;$("gameDesc").textContent=currentGame.desc;$("gameAge").textContent=["","1～2岁","2～3岁","3～4岁","4～5岁","5～6岁"][currentGame.age];$("targetImg").src=target.img;$("targetImg").alt=target.name;$("prompt").textContent=currentGame.id==="color"?"找出："+target.name:currentGame.id==="count"?"看看这是什么？":target.name+"在哪里？";$("feedback").textContent="慢慢看一看，选一张图片吧！";$("options").innerHTML="";opts.forEach((it,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML=`${safeImg(it)}<span>${it.name}</span>`;b.addEventListener("click",()=>choose(it,b));$("options").appendChild(b)});$("tip").innerHTML="<b>👨‍👩‍👧 亲子小提示</b><br>"+currentGame.tip;speak(currentGame.id==="color"?"找到"+target.name:target.name+"在哪里？")}
+function choose(it,b){if(answered)return;if(it===currentGame.target){answered=true;played++;stars++;localStorage.setItem("bw_played",played);localStorage.setItem("bw_stars",stars);renderStats();b.classList.add("correct");$("feedback").textContent="太棒啦！这是"+it.name+"！🌟";speak("太棒啦，这是"+it.name);document.querySelectorAll(".option").forEach(x=>x.disabled=true)}else{$("feedback").textContent="再仔细看看，我们一起找。💛";b.classList.add("wrong");speak("再看看")}}
+$("next").addEventListener("click",()=>{if(!answered){$("feedback").textContent="可以先试着选一张哦，也可以请家长帮忙。";return}round++;nextRound()});
+$("hear").addEventListener("click",()=>{if(currentGame)speak(currentGame.target.name)});
+$("back").addEventListener("click",()=>{$("workspace").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll(".age").forEach(b=>b.addEventListener("click",()=>{selectedAge=Number(b.dataset.age);document.querySelectorAll(".age").forEach(x=>x.classList.toggle("active",x===b));renderGames()}));
+$("parentToggle").addEventListener("click",()=>{$("parentPanel").classList.toggle("show");$("parentPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("soundToggle").addEventListener("click",()=>{voice=!voice;$("soundToggle").textContent=voice?"🔊 语音开":"🔇 语音关";if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel()});
+renderStats();renderGames();
+</script>
+</body></html>
