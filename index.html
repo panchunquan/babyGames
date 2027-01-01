@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff8ee">
-<title>宝宝成长乐园｜蒙特梭利写实启蒙 V5</title>
+<title>宝宝成长乐园｜蒙特梭利写实启蒙 V5.1</title>
 <style>
 :root{--ink:#283449;--muted:#738096;--cream:#fff8ee;--line:#eee8df;--coral:#ff947f;--peach:#ffe5d9;--blue:#e6f2ff;--green:#e6f6e8;--yellow:#fff1c8;--lav:#f0eaff;--shadow:0 8px 24px rgba(59,66,83,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#fff9f0 0,#f6f8ff 60%,#fff 100%);color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
@@ -50,6 +50,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(max-width:560px){.sound-grid,.english-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sound-card,.english-card{padding:10px 4px}.sound-card b,.english-card b{font-size:12px}.piano{gap:2px;padding:9px 5px 13px}.piano-key{height:120px;font-size:10px}}
 
 
+/* V5.1 layout corrections */
+#workspace,#specialWork{margin:12px 0 18px;scroll-margin-top:16px}
+#games{transition:opacity .15s ease}
+#stageNote{margin:12px 0}
+#gameCount{font-variant-numeric:tabular-nums}
+@media(min-width:760px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* V5 Montessori refinements */
 :root{--ink:#27352f;--muted:#718078;--cream:#faf8f1;--line:#e7e5dc;--coral:#c88763;--peach:#f4e7d8;--blue:#e7eff0;--green:#e7eee4;--yellow:#f4efdc;--lav:#ecece6;--shadow:0 8px 24px rgba(47,58,49,.055)}
 body{background:#f7f6f0;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
@@ -100,8 +106,9 @@ body{background:#f7f6f0;color:var(--ink);font-family:"PingFang SC","Microsoft Ya
 <div class="ages" id="ages">
  <button class="age active" data-age="1">1～2岁 · 感知探索</button><button class="age" data-age="2">2～3岁 · 认知启蒙</button><button class="age" data-age="3">3～4岁 · 逻辑发现</button><button class="age" data-age="4">4～5岁 · 思维进阶</button><button class="age" data-age="5">5～6岁 · 综合挑战</button>
 </div>
-<div class="stats"><div class="stat"><b id="played">0</b><small>今天体验次数</small></div><div class="stat"><b id="stars">⭐ 0</b><small>今天收获星星</small></div><div class="stat"><b>15</b><small>启蒙小游戏</small></div></div>
+<div class="stats"><div class="stat"><b id="played">0</b><small>今天体验次数</small></div><div class="stat"><b id="stars">⭐ 0</b><small>今天收获星星</small></div><div class="stat"><b id="gameCount">4</b><small>本阶段活动</small></div></div>
 <div class="section-head"><h3 id="listTitle">适合现在的小游戏</h3><span>点选卡片开始</span></div>
+<div class="v5-note" id="stageNote">每个年龄阶段精选少量活动。家长可以陪宝宝一起看、听、说、找，不必追求通关。</div>
 <div class="games" id="games"></div>
 <section class="workspace" id="workspace">
  <div class="work-top"><button class="back" id="back">← 返回游戏乐园</button><span class="badge" id="gameAge">1～2岁</span></div>
@@ -159,7 +166,7 @@ body{background:#f7f6f0;color:var(--ink);font-family:"PingFang SC","Microsoft Ya
  <div class="v5-note"><b>内容说明：</b>照片来自在线图库，需联网加载；语音由浏览器合成。当前动物声音为模拟提示音，并非真实动物录音。V5优先提供适合低龄宝宝的短小探索活动。</div>
 </section>
 
-<div class="footer">宝宝成长乐园 · V5.0 家庭启蒙体验版<br>V5.0 · 蒙特梭利写实启蒙体验。游戏用于亲子共同探索，不是智力测验，也不能替代真实玩耍、阅读、户外活动与交流。</div>
+<div class="footer">宝宝成长乐园 · V5.1 家庭启蒙体验版<br>V5.1 · 蒙特梭利写实启蒙体验。游戏用于亲子共同探索，不是智力测验，也不能替代真实玩耍、阅读、户外活动与交流。</div>
 </div>
 <script>
 const photo=(id,w=800)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
@@ -196,38 +203,45 @@ const bank={
  ]
 };
 const games=[
- {id:"animal",title:"动物朋友",desc:"认识常见动物，找到相同的小伙伴。",age:1,kind:"animals",cover:bank.animals[3],tip:"说出动物名称，也可以模仿它的叫声。"},
- {id:"fruit",title:"水果认一认",desc:"看看真实水果，认识颜色和名称。",age:1,kind:"fruits",cover:bank.fruits[2],tip:"如果家里有同样的水果，可以拿出来让宝宝摸一摸、闻一闻。"},
- {id:"same",title:"找相同图片",desc:"观察目标照片，找到一模一样的图片。",age:1,kind:"animals",cover:bank.animals[0],tip:"先从两张图开始也可以，帮助宝宝慢慢观察。"},
+ // 1～2岁：少量、直观、以感官探索为主
+ {id:"animalSound",title:"听声音猜动物",desc:"听一听动物的声音，再看看真实动物照片。",age:1,kind:"animals",cover:bank.animals[1],special:true},
+ {id:"piano",title:"宝宝小钢琴",desc:"自由敲击琴键，或听一段自动演奏。",age:1,kind:"objects",cover:{name:"钢琴",emoji:"🎹",img:photo("photo-1520523839897-bd0b52f945a0")},special:true},
+ {id:"english",title:"英语初体验",desc:"听听简单英文单词，认识身边事物。",age:1,kind:"fruits",cover:bank.fruits[0],special:true},
+ {id:"shapes",title:"认识形状",desc:"认识圆形、方形和三角形。",age:1,kind:"objects",cover:{name:"形状积木",emoji:"🟠",img:photo("photo-1560961911-ba7ef651a56c")},special:true},
+ // 2～3岁：熟悉物品、颜色与配对
+ {id:"fruit",title:"水果认一认",desc:"观察真实水果，听名称、找图片。",age:2,kind:"fruits",cover:bank.fruits[2],tip:"如果家里有同样的水果，可以拿出来让宝宝摸一摸、闻一闻。"},
+ {id:"home",title:"生活用品",desc:"认识家里的常见物品。",age:2,kind:"objects",cover:bank.objects[1],tip:"玩完后可以在家里找一找真实物品。"},
  {id:"vehicle",title:"交通工具",desc:"认识汽车、火车和飞机。",age:2,kind:"transport",cover:bank.transport[0],tip:"一起说说交通工具在哪里见过、它们怎么移动。"},
- {id:"home",title:"生活用品",desc:"认识家里常见的东西。",age:2,kind:"objects",cover:bank.objects[1],tip:"玩完后可以在家里找一找真实物品。"},
- {id:"color",title:"颜色小侦探",desc:"从真实照片中找出指定颜色。",age:2,kind:"fruits",cover:bank.fruits[0],tip:"说颜色时可以联系衣服、玩具或周围环境。"},
- {id:"bigsmall",title:"大和小",desc:"比较物品大小，建立初步概念。",age:3,kind:"animals",cover:bank.animals[4],tip:"用两件真实玩具比较大小，比屏幕练习更直观。"},
- {id:"memory",title:"记忆翻翻看",desc:"记住图片位置，再找出相同的伙伴。",age:3,kind:"fruits",cover:bank.fruits[3],tip:"刚开始只放两组图片，熟悉后再增加。"},
- {id:"sort",title:"分类小能手",desc:"把动物、水果和物品分分类。",age:3,kind:"objects",cover:bank.objects[0],tip:"请宝宝说说为什么把它们放在一起。"},
- {id:"count",title:"数一数",desc:"从一开始认识数量和多少。",age:4,kind:"fruits",cover:bank.fruits[1],tip:"数数时用手指逐个点，避免只背数字。"},
- {id:"sequence",title:"观察与规律",desc:"发现图片排列中的简单规律。",age:4,kind:"transport",cover:bank.transport[1],tip:"先让孩子说出自己发现的规律，再给提示。"},
- {id:"story",title:"看图说一说",desc:"观察照片，讲讲发生了什么。",age:5,kind:"animals",cover:bank.animals[1],tip:"没有标准答案，鼓励孩子表达自己的想法。"},
- {id:"animalSound",title:"听声音猜动物",desc:"听听趣味动物叫声，找到对应的小动物。",age:1,kind:"animals",cover:bank.animals[1],special:true},
- {id:"piano",title:"宝宝小钢琴",desc:"自由弹奏，也可以自动播放儿歌旋律。",age:1,kind:"objects",cover:{name:"钢琴",emoji:"🎹",img:photo("photo-1520523839897-bd0b52f945a0")},special:true},
- {id:"english",title:"英语启蒙小乐园",desc:"认识 apple、cat、dog 等生活英文词。",age:1,kind:"fruits",cover:bank.fruits[0],special:true},
- {id:"shapes",title:"形状初体验",desc:"认识圆形、方形和三角形。",age:1,kind:"objects",cover:{name:"形状积木",emoji:"🟠",img:photo("photo-1560961911-ba7ef651a56c")},special:true},
- {id:"matchPairs",title:"找相同图片",desc:"在两张照片中发现相同的伙伴。",age:1,kind:"animals",cover:bank.animals[0],special:true},
- {id:"realWorld",title:"去家里找一找",desc:"把屏幕里的认知带到真实生活。",age:1,kind:"objects",cover:bank.objects[1],special:true},
- {id:"soundWords",title:"听一听，说一说",desc:"听中文名称，再一起指认真实物品。",age:1,kind:"fruits",cover:bank.fruits[0],tip:"家长可以慢慢说出物品名称，等宝宝回应；不要求马上跟读。"}
+ // 3～4岁：观察、比较、记忆
+ {id:"bigsmall",title:"比较大小",desc:"观察图片，找出指定的动物或物品。",age:3,kind:"animals",cover:bank.animals[4],tip:"用两件真实玩具比较大小，比屏幕练习更直观。"},
+ {id:"matchPairs",title:"图片配对",desc:"翻看图片，找到相同的伙伴。",age:3,kind:"animals",cover:bank.animals[0],special:true},
+ {id:"sort",title:"分类观察",desc:"观察动物、食物和日常物品的不同。",age:3,kind:"objects",cover:bank.objects[0],tip:"请孩子说说这些物品有什么相同或不同。"},
+ // 4～5岁：数量、规律与语言
+ {id:"count",title:"数量小发现",desc:"看图说一说，比较多少。",age:4,kind:"fruits",cover:bank.fruits[1],tip:"数数时用手指逐个点，避免只背数字。"},
+ {id:"sequence",title:"规律观察",desc:"观察图片细节，发现相同与不同。",age:4,kind:"transport",cover:bank.transport[1],tip:"先让孩子说出自己发现的规律，再给提示。"},
+ {id:"color",title:"颜色小侦探",desc:"从真实照片中找出指定颜色。",age:4,kind:"fruits",cover:bank.fruits[0],tip:"说颜色时可以联系衣服、玩具或周围环境。"},
+ // 5～6岁：表达、理解与综合观察
+ {id:"story",title:"看图讲故事",desc:"观察真实照片，讲讲你看到了什么。",age:5,kind:"animals",cover:bank.animals[1],tip:"没有标准答案，鼓励孩子表达自己的想法。"},
+ {id:"english",title:"英语词汇复习",desc:"听英文、看图片，说出熟悉的单词。",age:5,kind:"fruits",cover:bank.fruits[0],special:true},
+ {id:"realWorld",title:"生活观察任务",desc:"完成一个需要和家长一起探索的小任务。",age:5,kind:"objects",cover:bank.objects[1],special:true}
 ];
 let selectedAge=1,currentGame=null,round=0,answered=false,voice=true,played=Number(localStorage.getItem("bw_played")||0),stars=Number(localStorage.getItem("bw_stars")||0);
 const $=id=>document.getElementById(id);
 function safeImg(item){return `<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.emoji-fallback').style.display='grid'"><div class="emoji-fallback" style="display:none">${item.emoji}</div>`}
 function speak(t){if(!voice||!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.82;speechSynthesis.speak(u)}
 function renderStats(){$("played").textContent=played;$("stars").textContent="⭐ "+stars}
-function renderGames(){ $("games").innerHTML="";let shown=games.filter(x=>x.age<=selectedAge);shown.forEach(g=>{let b=document.createElement("button");b.className="game-card";b.innerHTML=`<div class="game-photo">${safeImg(g.cover)}</div><div class="game-info"><b>${g.title}</b><small>${g.desc}</small><div class="game-meta"><span class="age-tag">${g.age===1?"1～2岁":g.age===2?"2～3岁":g.age===3?"3～4岁":g.age===4?"4～5岁":"5～6岁"}</span><span class="go">开始玩 →</span></div></div>`;b.addEventListener("click",()=>startGame(g));$("games").appendChild(b)});$("listTitle").textContent=selectedAge===1?"适合现在的小游戏":"成长探索 · 已开放活动"}
-function startGame(g){if(g.special){startSpecialGame(g);return}currentGame=g;round=0;answered=false;$("specialWork").classList.remove("show");$("workspace").classList.add("show");$("workspace").scrollIntoView({behavior:"smooth",block:"start"});nextRound()}
+// Keep the activity panel directly under the section heading so it opens in place.
+const gameGrid=$("games");
+const gameHeading=gameGrid.previousElementSibling;
+gameGrid.parentNode.insertBefore($("workspace"),gameGrid);
+gameGrid.parentNode.insertBefore($("specialWork"),gameGrid);
+function renderGames(){ $("games").innerHTML="";$("workspace").classList.remove("show");$("specialWork").classList.remove("show");gameGrid.style.display="grid";let shown=games.filter(x=>x.age===selectedAge);$("gameCount").textContent=shown.length;shown.forEach(g=>{let b=document.createElement("button");b.className="game-card";b.innerHTML=`<div class="game-photo">${safeImg(g.cover)}</div><div class="game-info"><b>${g.title}</b><small>${g.desc}</small><div class="game-meta"><span class="age-tag">${g.age===1?"1～2岁":g.age===2?"2～3岁":g.age===3?"3～4岁":g.age===4?"4～5岁":"5～6岁"}</span><span class="go">开始玩 →</span></div></div>`;b.addEventListener("click",()=>startGame(g));$("games").appendChild(b)});$("listTitle").textContent=["","1～2岁 · 感知探索","2～3岁 · 认知启蒙","3～4岁 · 逻辑发现","4～5岁 · 思维进阶","5～6岁 · 综合探索"][selectedAge]}
+function startGame(g){if(g.special){startSpecialGame(g);return}currentGame=g;round=0;answered=false;$("specialWork").classList.remove("show");$("workspace").classList.add("show");gameGrid.style.display="none";nextRound()}
 function nextRound(){if(!currentGame)return;answered=false;let pool=bank[currentGame.kind];let target=pool[Math.floor(Math.random()*pool.length)];let opts=[target,...pool.filter(x=>x!==target).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);currentGame.target=target;currentGame.opts=opts;$("gameTitle").textContent=currentGame.title;$("gameDesc").textContent=currentGame.desc;$("gameAge").textContent=["","1～2岁","2～3岁","3～4岁","4～5岁","5～6岁"][currentGame.age];$("targetImg").src=target.img;$("targetImg").alt=target.name;$("prompt").textContent=currentGame.id==="color"?"找出："+target.name:currentGame.id==="count"?"看看这是什么？":target.name+"在哪里？";$("feedback").textContent="慢慢看一看，选一张图片吧！";$("options").innerHTML="";opts.forEach((it,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML=`${safeImg(it)}<span>${it.name}</span>`;b.addEventListener("click",()=>choose(it,b));$("options").appendChild(b)});$("tip").innerHTML="<b>👨‍👩‍👧 亲子小提示</b><br>"+currentGame.tip;speak(currentGame.id==="color"?"找到"+target.name:target.name+"在哪里？")}
 function choose(it,b){if(answered)return;if(it===currentGame.target){answered=true;played++;stars++;localStorage.setItem("bw_played",played);localStorage.setItem("bw_stars",stars);renderStats();b.classList.add("correct");$("feedback").textContent="太棒啦！这是"+it.name+"！🌟";speak("太棒啦，这是"+it.name);document.querySelectorAll(".option").forEach(x=>x.disabled=true)}else{$("feedback").textContent="再仔细看看，我们一起找。💛";b.classList.add("wrong");speak("再看看")}}
 $("next").addEventListener("click",()=>{if(!answered){$("feedback").textContent="可以先试着选一张哦，也可以请家长帮忙。";return}round++;nextRound()});
 $("hear").addEventListener("click",()=>{if(currentGame)speak(currentGame.target.name)});
-$("back").addEventListener("click",()=>{$("workspace").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"})});
+$("back").addEventListener("click",()=>{$("workspace").classList.remove("show");gameGrid.style.display="grid"});
 document.querySelectorAll(".age").forEach(b=>b.addEventListener("click",()=>{selectedAge=Number(b.dataset.age);document.querySelectorAll(".age").forEach(x=>x.classList.toggle("active",x===b));renderGames()}));
 $("parentToggle").addEventListener("click",()=>{$("parentPanel").classList.toggle("show");$("parentPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
 $("soundToggle").addEventListener("click",()=>{voice=!voice;$("soundToggle").textContent=voice?"🔊 语音开":"🔇 语音关";if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel()});
@@ -263,7 +277,7 @@ const englishSet=[
 function speakEnglish(word){if(!("speechSynthesis"in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=.72;u.pitch=1.08;speechSynthesis.speak(u)}
 function startSpecialGame(g){
  $("workspace").classList.remove("show");$("specialWork").classList.add("show");$("specialWork").scrollIntoView({behavior:"smooth",block:"start"});
- $("specialTitle").textContent=g.title;$("specialDesc").textContent=g.desc;$("specialBadge").textContent="1～2岁";
+ $("specialTitle").textContent=g.title;$("specialDesc").textContent=g.desc;$("specialBadge").textContent=["","1～2岁","2～3岁","3～4岁","4～5岁","5～6岁"][g.age];
  ["animalMode","pianoMode","englishMode","shapeMode","matchMode","realWorldMode"].forEach(id=>$(id).style.display="none");
  if(g.id==="animalSound"){ $("animalMode").style.display="block";setupAnimalGame(); }
  if(g.id==="piano"){ $("pianoMode").style.display="block";setupPiano(); }
@@ -298,7 +312,7 @@ function setupEnglish(){
 }
 $("englishRepeat").addEventListener("click",()=>{if(activeEnglish)speakEnglish(activeEnglish.say)});
 $("englishChinese").addEventListener("click",()=>{if(activeEnglish)speak(activeEnglish.cn)});
-$("specialBack").addEventListener("click",()=>{stopSong();$("specialWork").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"})});
+$("specialBack").addEventListener("click",()=>{stopSong();$("specialWork").classList.remove("show");gameGrid.style.display="grid"});
 
 
 // V5 local progress and parent dashboard
