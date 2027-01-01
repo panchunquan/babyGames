@@ -3,414 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff8ee">
-<title>宝宝成长乐园｜蒙特梭利写实启蒙 V5.1</title>
+<meta name="theme-color" content="#f6f4eb">
+<title>宝宝成长乐园｜自然探索与家庭启蒙</title>
 <style>
-:root{--ink:#283449;--muted:#738096;--cream:#fff8ee;--line:#eee8df;--coral:#ff947f;--peach:#ffe5d9;--blue:#e6f2ff;--green:#e6f6e8;--yellow:#fff1c8;--lav:#f0eaff;--shadow:0 8px 24px rgba(59,66,83,.07)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#fff9f0 0,#f6f8ff 60%,#fff 100%);color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #ff9d7c;outline-offset:3px}
-.wrap{max-width:1120px;margin:auto;padding:18px 18px 44px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;border-radius:17px;background:#ffe6c9;display:grid;place-items:center;font-size:28px;box-shadow:0 4px 0 #f1d6b7}
-.brand h1{font-size:clamp(19px,4vw,25px);margin:0;font-weight:950;letter-spacing:-.5px}.brand p{font-size:12px;color:var(--muted);margin:3px 0 0}
-.header-actions{display:flex;gap:8px}.soft-btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:99px;padding:10px 14px;font-weight:800;box-shadow:0 3px 0 #eee9e2}
-.hero{margin:22px 0 18px;border-radius:28px;padding:clamp(18px,4vw,30px);background:linear-gradient(115deg,#ffe4d9,#fff0c9 58%,#e9f4ff);display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}
-.hero-copy{max-width:620px}.eyebrow{font-size:12px;font-weight:900;letter-spacing:1px;color:#9a6a57}.hero h2{font-size:clamp(25px,5vw,39px);line-height:1.16;margin:8px 0}.hero p{color:#6d7180;line-height:1.65;margin:0;font-size:14px}.bear{font-size:clamp(65px,14vw,110px);filter:drop-shadow(0 8px 4px #c9a68a55);transform:rotate(5deg)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:24px 2px 12px}.section-head h3{margin:0;font-size:20px}.section-head span{font-size:12px;color:var(--muted)}
-.ages{display:flex;gap:8px;overflow:auto;padding:2px 2px 7px;scrollbar-width:none}.ages::-webkit-scrollbar{display:none}.age{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 15px;font-size:13px;font-weight:850;color:#657087}.age.active{background:#35445f;color:white;border-color:#35445f}
-.stats{display:flex;gap:10px;margin:12px 0}.stat{flex:1;background:#fff;border:1px solid #f0ece6;border-radius:17px;padding:12px 14px;box-shadow:var(--shadow)}.stat b{display:block;font-size:19px}.stat small{color:var(--muted);font-size:11px}
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.game-card{background:white;border:1px solid #f0ece6;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);text-align:left;color:var(--ink);padding:0;transition:transform .15s,box-shadow .15s}.game-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #434b6018}.game-photo{height:132px;position:relative;background:#edf1f5;overflow:hidden}.game-photo img{width:100%;height:100%;object-fit:cover;display:block}.game-photo .emoji-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#fff1df,#e8f2ff)}.game-info{padding:12px 13px 14px}.game-info b{display:block;font-size:15px}.game-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.45}.game-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.age-tag{font-size:10px;font-weight:900;color:#6b7183;background:#f2f4f8;border-radius:99px;padding:5px 8px}.go{font-size:12px;font-weight:900;color:#e57d67}
-.workspace{display:none;margin-top:20px;background:white;border:1px solid #eee9e3;border-radius:28px;padding:clamp(15px,3vw,25px);box-shadow:var(--shadow)}.workspace.show{display:block}.work-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{border:0;background:#f3f5f9;border-radius:99px;padding:9px 13px;font-size:12px;font-weight:850;color:#58657b}.badge{border-radius:99px;background:#fff1dc;color:#986c37;padding:7px 11px;font-size:11px;font-weight:900}
-.workspace h3{font-size:clamp(21px,4vw,28px);margin:17px 0 5px}.desc{font-size:13px;color:var(--muted);margin:0;line-height:1.6}.question{margin:18px 0 15px;border-radius:22px;background:#f5f8ff;padding:18px;text-align:center}.question .qphoto{width:min(230px,58vw);height:150px;margin:0 auto 10px;border-radius:18px;overflow:hidden;background:#e7edf4}.question img{width:100%;height:100%;object-fit:cover}.question strong{font-size:19px}
-.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.option{border:2px solid #edf0f5;border-radius:18px;background:#fff;padding:7px;min-width:0;color:var(--ink);box-shadow:0 3px 0 #edf0f5}.option img{width:100%;height:clamp(84px,16vw,130px);object-fit:cover;border-radius:12px;display:block}.option span{display:block;font-weight:850;font-size:13px;padding:8px 2px 4px}.option.correct{border-color:#7dc991;background:#effaf1}.option.wrong{border-color:#f0a38f;background:#fff3ef}
-.feedback{min-height:30px;text-align:center;font-weight:900;color:#399365;margin:14px 0 3px}.work-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}.primary{border:0;background:#ffcf7a;color:#574323;border-radius:99px;padding:12px 20px;font-weight:950;box-shadow:0 4px 0 #edb85c}.secondary{border:0;background:#eef2f8;color:#536078;border-radius:99px;padding:12px 17px;font-weight:850}
-.parent-box{margin-top:18px;border-radius:20px;background:#eaf5ff;padding:15px 17px;color:#52677e;font-size:12px;line-height:1.65}.parent-box b{font-size:13px;color:#354b66}.parent-box.hidden{display:none}
-.parent-panel{display:none;margin-top:18px;border:1px solid #e7eaf0;background:#fff;border-radius:20px;padding:16px}.parent-panel.show{display:block}.parent-panel h4{margin:0 0 8px}.parent-panel p{font-size:12px;color:var(--muted);line-height:1.65;margin:5px 0}
-.footer{text-align:center;color:#98a0ad;font-size:11px;line-height:1.7;margin:24px auto 0;max-width:680px}
-@media(max-width:850px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}.game-photo{height:120px}}
-@media(max-width:560px){.wrap{padding:13px 12px 32px}.hero{margin-top:16px}.bear{font-size:61px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-photo{height:115px}.stats{gap:7px}.stat{padding:10px}.option img{height:90px}.header-actions .soft-btn{padding:9px 11px;font-size:12px}}
-
-.special-work{display:none;margin-top:20px;background:#fff;border:1px solid #eee9e3;border-radius:28px;padding:clamp(15px,3vw,25px);box-shadow:var(--shadow)}
-.special-work.show{display:block}
-.special-intro{margin:14px 0;padding:15px;border-radius:20px;background:linear-gradient(120deg,#fff0df,#edf5ff);text-align:center}
-.special-intro .big-emoji{font-size:clamp(54px,12vw,82px);line-height:1.3}.special-intro .real-scene{width:min(100%,520px);height:clamp(120px,26vw,190px);object-fit:cover;border-radius:16px;margin-bottom:10px}.special-intro .big-emoji{display:none}
-.special-intro p{margin:5px 0 0;color:#657087;font-size:13px}
-.sound-grid,.english-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.sound-card,.english-card{border:2px solid #edf0f5;background:#fff;border-radius:18px;padding:12px 7px;color:var(--ink);min-width:0;box-shadow:0 3px 0 #edf0f5}
-.sound-card .emoji,.english-card .emoji{font-size:clamp(34px,8vw,52px);display:block}.sound-card img,.english-card img{display:block;width:100%;height:clamp(82px,18vw,135px);object-fit:cover;border-radius:12px;background:#eef1f4}.sound-card .emoji,.english-card .emoji{display:none}
-.sound-card b,.english-card b{display:block;margin-top:5px;font-size:14px}
-.sound-card small,.english-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.sound-card.active,.english-card.active{border-color:#83c99a;background:#f0fbf2}
-.piano{margin:18px auto 8px;display:flex;justify-content:center;gap:3px;max-width:620px;padding:12px 8px 16px;background:#edf1f8;border-radius:18px;overflow:hidden}
-.piano-key{height:clamp(115px,24vw,175px);flex:1;min-width:0;border:1px solid #cbd2df;border-radius:0 0 9px 9px;background:linear-gradient(#fff,#f6f7fa);box-shadow:0 5px 0 #cbd2df;color:#566176;font-weight:850;display:flex;align-items:end;justify-content:center;padding:0 0 12px;font-size:12px}
-.piano-key:active,.piano-key.playing{background:#ffe4b8;transform:translateY(2px);box-shadow:0 2px 0 #cbd2df}
-.piano-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0}
-.special-feedback{text-align:center;min-height:28px;margin:12px 0 4px;font-weight:900;color:#399365}
-@media(max-width:560px){.sound-grid,.english-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sound-card,.english-card{padding:10px 4px}.sound-card b,.english-card b{font-size:12px}.piano{gap:2px;padding:9px 5px 13px}.piano-key{height:120px;font-size:10px}}
-
-
-/* V5.1 layout corrections */
-#workspace,#specialWork{margin:12px 0 18px;scroll-margin-top:16px}
-#games{transition:opacity .15s ease}
-#stageNote{margin:12px 0}
-#gameCount{font-variant-numeric:tabular-nums}
-@media(min-width:760px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* V5 Montessori refinements */
-:root{--ink:#27352f;--muted:#718078;--cream:#faf8f1;--line:#e7e5dc;--coral:#c88763;--peach:#f4e7d8;--blue:#e7eff0;--green:#e7eee4;--yellow:#f4efdc;--lav:#ecece6;--shadow:0 8px 24px rgba(47,58,49,.055)}
-body{background:#f7f6f0;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-.logo{background:#e8ede3;box-shadow:0 4px 0 #d9e1d3}
-.hero{background:linear-gradient(115deg,#e9eee5,#f3eee2 58%,#e8eff0)}
-.eyebrow{color:#73836f}.bear{filter:none}
-.age.active{background:#53685a;border-color:#53685a}
-.game-card{border-color:#e7e5dc;box-shadow:0 5px 18px rgba(47,58,49,.045)}
-.go{color:#71836f}
-.primary{background:#d9e4d3;color:#35483a;box-shadow:0 4px 0 #bdcdb6}
-.badge{background:#e9eee5;color:#52664f}
-.parent-box{background:#eef2ec;color:#58685c}.parent-box b{color:#405344}
-.game-photo{background:#e9ece6}
-.game-photo img,.question img,.option img,.sound-card img,.english-card img{background:#e9ece6}
-.special-intro{background:linear-gradient(120deg,#f0f2e9,#edf1ef)}
-.special-feedback{color:#56775c}
-.v5-note{border-radius:18px;background:#f0f2eb;border:1px solid #e4e9df;padding:13px 15px;color:#56665a;font-size:12px;line-height:1.65;margin:14px 0}
-.daily-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:12px 0}
-.daily-strip b{font-size:13px}.daily-strip small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.parent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
-.parent-metric{background:#f7f8f4;border-radius:14px;padding:12px}.parent-metric b{font-size:20px;display:block}.parent-metric small{color:var(--muted);font-size:11px}
-.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #edf0ea;font-size:13px}
-.setting-row input{width:20px;height:20px;accent-color:#6c866d}
-.activity-chip{display:inline-block;border-radius:99px;background:#edf1e9;color:#586d59;padding:5px 9px;font-size:10px;font-weight:800;margin:3px 3px 0 0}
-.parent-panel.show{display:block}
-.special-work{border-color:#e7e5dc}
-.special-work .back{background:#eef1eb;color:#526456}
-.match-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:500px;margin:14px auto}
-.match-tile{border:2px solid #e5e9e2;border-radius:18px;background:#fff;padding:8px;color:var(--ink);font-weight:850}
-.match-tile img{width:100%;height:clamp(95px,20vw,145px);object-fit:cover;border-radius:12px;display:block}
-.match-tile small{display:block;padding:6px 0 2px;color:var(--muted)}
-.match-tile.found{border-color:#8baa8a;background:#f1f6ef}
-@media(max-width:560px){.parent-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.parent-metric{padding:9px}.daily-strip{align-items:flex-start}}
-
+:root{--ink:#26372e;--muted:#718075;--paper:#f7f6ef;--card:#fffefa;--line:#e7e7dc;--green:#536c57;--green2:#e8eee4;--wood:#b88760;--sand:#eee6d7;--shadow:0 12px 34px rgba(43,58,45,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:1}button:focus-visible{outline:3px solid #b88760;outline-offset:3px}.shell{max-width:1120px;margin:auto;padding:18px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:46px;height:46px;border-radius:16px;background:#e6ebdf;display:grid;place-items:center;font-size:25px}.brand h1{font-size:20px;margin:0;letter-spacing:.3px}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:.4px}.head-actions{display:flex;gap:8px}.pill{border:1px solid var(--line);background:#fffefa;color:var(--ink);border-radius:99px;padding:10px 14px;font-size:12px;font-weight:750}
+.hero{position:relative;min-height:285px;margin:22px 0 20px;border-radius:30px;overflow:hidden;background:#d9e1d2;display:flex;align-items:center;padding:clamp(22px,5vw,48px);box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,43,31,.76),rgba(25,43,31,.34) 58%,rgba(25,43,31,.05)),url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1600&q=88") center/cover}.hero-copy{position:relative;color:white;max-width:610px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#e4eadb}.hero h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(30px,5.4vw,49px);line-height:1.18;margin:10px 0 12px;font-weight:600}.hero p{max-width:490px;line-height:1.75;font-size:14px;color:#f0f1e9;margin:0}.hero-actions{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}.hero-btn{border:0;border-radius:99px;padding:12px 19px;background:#f5f1e5;color:#344638;font-weight:800}.hero-btn.ghost{background:#ffffff20;color:white;border:1px solid #ffffff8a}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 2px 12px}.section-title h3{margin:0;font-size:19px}.section-title p{margin:4px 0 0;color:var(--muted);font-size:12px}.section-title small{font-size:11px;color:var(--muted)}
+.age-tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 9px;scrollbar-width:none}.age-tabs::-webkit-scrollbar{display:none}.age-tab{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:11px 15px;background:#fffefa;color:#657266;font-size:12px;font-weight:800}.age-tab.active{background:var(--green);border-color:var(--green);color:white}
+.today{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin:14px 0}.today-card{background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:16px 18px}.today-card strong{font-size:14px}.today-card p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.6}.today-card .mini{font-size:11px;color:#8a765f;margin-top:9px}
+.metrics{display:flex;gap:10px;margin:14px 0}.metric{flex:1;background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:12px 14px}.metric b{font-size:20px;display:block}.metric span{font-size:11px;color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game-card{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:0;text-align:left;overflow:hidden;color:var(--ink);box-shadow:0 5px 18px rgba(43,58,45,.045);transition:transform .18s,box-shadow .18s}.game-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.game-card:active{transform:scale(.985)}button:disabled{opacity:.55;cursor:default}.photo{height:158px;position:relative;background:#e7e9df;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.13))}.game-content{padding:14px 15px 15px}.game-content h4{font-size:15px;margin:0}.game-content p{font-size:12px;line-height:1.55;color:var(--muted);min-height:36px;margin:6px 0 12px}.game-foot{display:flex;align-items:center;justify-content:space-between}.tag{background:#edf0e8;color:#66765f;border-radius:99px;padding:6px 9px;font-size:10px;font-weight:800}.start{font-size:12px;font-weight:850;color:#617a60}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,3vw,27px);margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:12px}.panel.show{display:block}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{border:0;border-radius:99px;background:#edf0e8;color:#52634f;padding:10px 14px;font-size:12px;font-weight:800}.panel-age{background:#f1ecdf;color:#8b765c;border-radius:99px;padding:8px 11px;font-size:11px;font-weight:800}.panel h3{font-size:24px;margin:18px 0 5px}.panel-desc{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.play-area{margin:18px 0 10px;background:#f5f5ee;border-radius:20px;padding:18px}.prompt{text-align:center;font-weight:850;font-size:18px;margin:4px 0 16px}.target-photo{width:min(240px,70%);height:150px;object-fit:cover;display:block;border-radius:16px;margin:0 auto 12px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.choice{border:2px solid #e6e8df;background:#fffefa;border-radius:16px;padding:8px;color:var(--ink);min-width:0}.choice img{width:100%;height:clamp(82px,15vw,128px);object-fit:cover;border-radius:10px;display:block}.choice b{font-size:12px;display:block;padding:8px 2px 3px}.choice.selected,.choice.correct{border-color:#799879;background:#edf4e9}.choice.wrong{border-color:#c98b78;background:#f8eee9}.feedback{text-align:center;min-height:26px;color:#587b58;font-size:13px;font-weight:800;margin:13px 0 2px}.action-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:13px 0}.primary{border:0;border-radius:99px;background:#627a5f;color:white;padding:12px 19px;font-weight:850}.secondary{border:1px solid var(--line);border-radius:99px;background:#fffefa;color:#53634f;padding:11px 17px;font-weight:800}.parent-tip{background:#edf1e9;border-radius:17px;padding:14px 16px;color:#64745e;font-size:12px;line-height:1.7;margin-top:16px}.parent-tip b{color:#425b45}
+.piano{display:flex;gap:4px;max-width:660px;margin:18px auto;padding:12px 8px 17px;background:#dfe4da;border-radius:17px;overflow:hidden}.key{flex:1;min-width:0;height:clamp(125px,25vw,190px);border:1px solid #c7cec2;border-radius:0 0 9px 9px;background:linear-gradient(#fff,#f3f2e9);box-shadow:0 5px 0 #c7cec2;display:flex;align-items:end;justify-content:center;padding-bottom:12px;color:#687367;font-size:11px;font-weight:800}.key.playing{background:#e4d3ae;transform:translateY(3px);box-shadow:0 2px 0 #c7cec2}
+.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:auto}.match-card{border:2px solid #e4e7dd;border-radius:16px;background:white;padding:7px}.match-card img{width:100%;height:clamp(110px,25vw,160px);object-fit:cover;border-radius:10px;display:block}.match-card b{display:block;font-size:12px;padding:7px}
+.story-scene{border-radius:18px;overflow:hidden;max-width:680px;margin:auto}.story-scene img{width:100%;height:clamp(160px,35vw,260px);object-fit:cover;display:block}.story-text{font-size:16px;line-height:1.8;text-align:center;padding:14px}.story-choices{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.parent-panel{display:none;background:#fffefa;border:1px solid var(--line);border-radius:23px;padding:19px;margin-top:18px}.parent-panel.show{display:block}.parent-panel h3{margin:0 0 7px}.parent-panel p{font-size:12px;line-height:1.7;color:var(--muted)}.parent-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.parent-stats div{background:#f2f3ec;border-radius:14px;padding:12px}.parent-stats b{display:block;font-size:19px}.parent-stats small{font-size:10px;color:var(--muted)}.log{font-size:12px;color:#667568;line-height:1.9}.settings{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:12px;color:#5f6e60}.footer{text-align:center;color:#929b8f;font-size:11px;line-height:1.8;margin:26px auto 0;max-width:700px}
+@media(max-width:800px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:145px}}
+@media(max-width:560px){.shell{padding:12px 12px 34px}.brand h1{font-size:17px}.brandmark{width:40px;height:40px}.head-actions .pill{padding:9px 10px;font-size:11px}.hero{min-height:260px;margin-top:15px;border-radius:23px}.hero h2{font-size:32px}.hero p{font-size:12px}.today{grid-template-columns:1fr}.games{gap:10px}.photo{height:118px}.game-content{padding:11px}.game-content h4{font-size:13px}.game-content p{font-size:11px;min-height:50px}.metric{padding:10px}.choices{gap:7px}.choice{padding:5px}.choice img{height:88px}.choice b{font-size:11px}.panel h3{font-size:21px}.piano{gap:2px;padding:8px 4px 13px}.key{height:125px;font-size:9px}.parent-stats{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
 <header>
- <div class="brand"><div class="logo">🌈</div><div><h1>宝宝成长乐园</h1><p>蒙特梭利式探索 · 从真实世界开始</p></div></div>
- <div class="header-actions"><button class="soft-btn" id="soundToggle">🔊 语音开</button><button class="soft-btn" id="parentToggle">👨‍👩‍👧 家长中心</button></div>
+ <div class="brand"><div class="brandmark">🌿</div><div><h1>宝宝成长乐园</h1><p>BABY WONDER WORLD · GROW WITH CURIOSITY</p></div></div>
+ <div class="head-actions"><button class="pill" id="voiceToggle">🔊 语音开</button><button class="pill" id="parentToggle">家长中心</button></div>
 </header>
 <section class="hero">
- <div class="hero-copy"><div class="eyebrow">BABY WONDER WORLD</div><h2>每一次探索，<br>都是成长的小星星 ✨</h2><p>用真实世界的照片，认识动物、食物和身边的事物。没有考试，也不着急，陪宝宝慢慢发现。</p></div>
- <div class="bear">🐻</div>
+ <div class="hero-copy"><div class="eyebrow">A LITTLE WORLD TO DISCOVER</div><h2>和好奇心一起，<br>慢慢认识世界。</h2><p>从一声动物叫、一颗水果、一段旋律开始。为亲子陪伴设计的自然探索空间，不赶进度，也没有标准答案。</p><div class="hero-actions"><button class="hero-btn" id="exploreBtn">开始今天的探索　→</button><button class="hero-btn ghost" id="aboutBtn">给家长的话</button></div></div>
 </section>
-<div class="section-head"><h3>选择宝宝年龄</h3><span>按发展阶段挑选活动</span></div><div class="daily-strip"><div><b>🌿 今天慢慢探索</b><small id="dailyTip">一次选择一个小活动，和宝宝一起观察、命名、模仿。</small></div><span class="activity-chip">不排名 · 不计时</span></div>
-<div class="ages" id="ages">
- <button class="age active" data-age="1">1～2岁 · 感知探索</button><button class="age" data-age="2">2～3岁 · 认知启蒙</button><button class="age" data-age="3">3～4岁 · 逻辑发现</button><button class="age" data-age="4">4～5岁 · 思维进阶</button><button class="age" data-age="5">5～6岁 · 综合挑战</button>
-</div>
-<div class="stats"><div class="stat"><b id="played">0</b><small>今天体验次数</small></div><div class="stat"><b id="stars">⭐ 0</b><small>今天收获星星</small></div><div class="stat"><b id="gameCount">4</b><small>本阶段活动</small></div></div>
-<div class="section-head"><h3 id="listTitle">适合现在的小游戏</h3><span>点选卡片开始</span></div>
-<div class="v5-note" id="stageNote">每个年龄阶段精选少量活动。家长可以陪宝宝一起看、听、说、找，不必追求通关。</div>
+<div class="section-title"><div><h3>选择成长阶段</h3><p>每个阶段精选 5 个探索活动</p></div><small id="stageLabel">感官探索 · 1～2岁</small></div>
+<nav class="age-tabs" id="ageTabs">
+ <button class="age-tab active" data-age="1">1～2岁</button><button class="age-tab" data-age="2">2～3岁</button><button class="age-tab" data-age="3">3～4岁</button><button class="age-tab" data-age="4">4～5岁</button><button class="age-tab" data-age="5">5～6岁</button>
+</nav>
+<section class="today">
+ <div class="today-card"><strong>🌱 今日轻探索</strong><p id="dailyLine">听一听动物的声音，再一起找到它的照片。</p><div class="mini">建议短时陪伴 · 宝宝不想玩时随时暂停</div></div>
+ <div class="today-card"><strong>🧺 线上发现，生活延伸</strong><p>每个活动都配有亲子小提示，把屏幕里的发现带回真实生活。</p></div>
+</section>
+<div class="metrics"><div class="metric"><b id="played">0</b><span>探索次数</span></div><div class="metric"><b id="stars">0</b><span>鼓励星星</span></div><div class="metric"><b id="gameCount">5</b><span>本阶段活动</span></div></div>
+<div class="section-title"><div><h3 id="gamesTitle">今天想探索什么？</h3><p>点选一张卡片，进入活动</p></div><small>慢慢来就很好</small></div>
+<section class="panel" id="gamePanel">
+ <div class="panel-head"><button class="back" id="backBtn">← 返回探索世界</button><span class="panel-age" id="panelAge">1～2岁</span></div>
+ <h3 id="gameTitle">动物声音博物馆</h3><p class="panel-desc" id="gameDesc"></p>
+ <div class="play-area" id="playArea"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="action-row" id="gameActions"></div>
+ <div class="parent-tip" id="parentTip"></div>
+</section>
 <div class="games" id="games"></div>
-<section class="workspace" id="workspace">
- <div class="work-top"><button class="back" id="back">← 返回游戏乐园</button><span class="badge" id="gameAge">1～2岁</span></div>
- <h3 id="gameTitle">动物朋友</h3><p class="desc" id="gameDesc">看一看，找到一样的图片。</p>
- <div class="question"><div class="qphoto"><img id="targetImg" alt="目标照片"></div><strong id="prompt">小猫在哪里？</strong></div>
- <div class="options" id="options"></div><div class="feedback" id="feedback">选一个你觉得对的图片吧！</div>
- <div class="work-actions"><button class="secondary" id="hear">🔊 听一听</button><button class="primary" id="next">下一题 ➜</button></div>
- <div class="parent-box" id="tip"><b>👨‍👩‍👧 亲子小提示</b><br>先给宝宝一点观察时间。可以一起说出图片名称，模仿声音或指一指真实物品。答错也没关系，鼓励探索比答对更重要。</div>
-</section>
-
-<section class="special-work" id="specialWork">
- <div class="work-top"><button class="back" id="specialBack">← 返回游戏乐园</button><span class="badge" id="specialBadge">1～2岁</span></div>
- <h3 id="specialTitle">听声音，猜动物</h3>
- <p class="desc" id="specialDesc">点一下声音，再找出发出声音的小动物。</p>
- <div id="animalMode" style="display:none">
-  <div class="special-intro"><img class="real-scene" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=85" alt="真实小狗照片"><strong>听一听，是谁在叫？</strong><p>先点「播放声音」，再选一位动物朋友。</p></div>
-  <div class="piano-actions"><button class="primary" id="playAnimalSound">🔊 播放声音</button><button class="secondary" id="showAnimalHint">💡 给我提示</button></div>
-  <div class="sound-grid" id="animalChoices"></div>
-  <div class="special-feedback" id="animalFeedback">准备好了吗？我们来听一听！</div>
-  <div class="parent-box"><b>👨‍👩‍👧 亲子小提示</b><br>可以先和宝宝一起模仿「喵喵」「汪汪」「嘎嘎」，再找对应的动物。这里使用浏览器合成的趣味模拟音效，不是真实动物录音。</div>
- </div>
- <div id="pianoMode" style="display:none">
-  <div class="special-intro"><img class="real-scene" src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=900&q=85" alt="真实钢琴照片"><strong>小小钢琴家</strong><p>随便按一按，听听不同音高；也可以让钢琴自动演奏。</p></div>
-  <div class="piano" id="pianoKeys"></div>
-  <div class="piano-actions"><button class="primary" id="autoSong">▶ 自动演奏：小星星</button><button class="secondary" id="stopSong">■ 停止</button></div>
-  <div class="special-feedback" id="pianoFeedback">按下琴键，音乐就会响起来！</div>
-  <div class="parent-box"><b>👨‍👩‍👧 亲子小提示</b><br>让宝宝自由探索高低音，不要求按出完整旋律。自动演奏时可以跟着节奏轻轻拍手。</div>
- </div>
- <div id="englishMode" style="display:none">
-  <div class="special-intro"><img class="real-scene" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="日常生活物品照片"><strong>My first English words</strong><p>点图片听英文，再跟着说一说。</p></div>
-  <div class="english-grid" id="englishCards"></div>
-  <div class="piano-actions"><button class="primary" id="englishRepeat">🔊 再听一次</button><button class="secondary" id="englishChinese">听中文意思</button></div>
-  <div class="special-feedback" id="englishFeedback">Hello！我们开始认识英文单词吧。</div>
-  <div class="parent-box"><b>👨‍👩‍👧 亲子小提示</b><br>每次认识两三个词就够了。把英文和实物联系起来，例如拿起苹果说 apple，不需要要求宝宝立刻跟读。</div>
- </div>
-</section>
-
-
 <section class="parent-panel" id="parentPanel">
- <h4>👨‍👩‍👧 家长成长中心</h4>
- <p>记录仅保存在当前设备的浏览器中，不会上传宝宝的个人资料。</p>
- <div class="parent-grid">
-  <div class="parent-metric"><b id="parentPlayed">0</b><small>完成活动</small></div>
-  <div class="parent-metric"><b id="parentStars">0</b><small>鼓励星星</small></div>
-  <div class="parent-metric"><b id="parentDays">1</b><small>本机记录天数</small></div>
- </div>
- <p><b>最近探索：</b><span id="recentActivities">还没有活动记录，选一个喜欢的游戏开始吧。</span></p>
- <p><b>今日陪玩建议：</b>每次几分钟即可，观察宝宝是否感兴趣；宝宝转移注意力或烦躁时就暂停。屏幕活动不能替代真实玩耍、阅读、户外活动和亲子交流。</p>
- <div class="setting-row"><span>中文语音提示</span><input type="checkbox" id="voiceSetting" checked></div>
- <div class="setting-row"><span>轻柔提示音</span><input type="checkbox" id="toneSetting" checked></div>
- <div class="setting-row"><span>减少动画效果</span><input type="checkbox" id="reduceMotion"></div>
- <div class="setting-row"><span>每日屏幕提醒（仅提示，不强制锁定）</span><select id="screenLimit"><option value="5">约 5 分钟</option><option value="10" selected>约 10 分钟</option><option value="15">约 15 分钟</option><option value="20">约 20 分钟</option></select></div>
- <div class="work-actions"><button class="secondary" id="resetProgress">清除本机记录</button></div>
- <div class="v5-note"><b>隐私说明：</b>无需注册；不收集姓名、生日、照片或定位。进度保存在浏览器 localStorage。清除浏览器数据或更换设备后，记录可能消失。</div>
- <div class="v5-note"><b>内容说明：</b>照片来自在线图库，需联网加载；语音由浏览器合成。当前动物声音为模拟提示音，并非真实动物录音。V5优先提供适合低龄宝宝的短小探索活动。</div>
+ <h3>家长成长中心</h3><p>这里记录的是宝宝接触过的探索活动，不是能力测验或发展诊断。记录只保存在当前浏览器。</p>
+ <div class="parent-stats"><div><b id="parentPlayed">0</b><small>探索次数</small></div><div><b id="parentStars">0</b><small>鼓励星星</small></div><div><b id="parentDays">1</b><small>记录天数</small></div></div>
+ <b style="font-size:13px">最近探索</b><div class="log" id="recentLog">还没有记录，选一个活动开始吧。</div>
+ <p><b>陪伴建议：</b>1～2岁以共同观看、指认、模仿和真实物品探索为主。屏幕活动保持短小，宝宝转移注意力或烦躁时就暂停。</p>
+ <div class="settings"><span>中文语音提示</span><input type="checkbox" id="voiceSetting" checked></div>
+ <div class="settings"><span>减少动态效果</span><input type="checkbox" id="motionSetting"></div>
+ <div class="settings"><span>清除本机探索记录</span><button class="secondary" id="clearData">清除记录</button></div>
+ <div class="parent-tip"><b>开放声音素材：</b>动物录音来自 Wikimedia Commons，按各文件页面标注的 CC / 公有领域许可使用。<br><a href="https://commons.wikimedia.org/wiki/File:Meow.ogg" target="_blank" rel="noopener">猫声</a> · <a href="https://commons.wikimedia.org/wiki/File:Sound-of-dog.ogg" target="_blank" rel="noopener">狗声</a> · <a href="https://commons.wikimedia.org/wiki/File:Ducks_snatching.ogg" target="_blank" rel="noopener">鸭声</a> · <a href="https://commons.wikimedia.org/wiki/File:Bird_singing.ogg" target="_blank" rel="noopener">鸟鸣</a> · <a href="https://commons.wikimedia.org/wiki/File:Mudchute_lamb_1.ogg" target="_blank" rel="noopener">羊声</a>。<br>部分录音较长，播放时可随时停止或调低音量。</div>
+ <div class="parent-tip"><b>隐私说明：</b>无需注册，不收集宝宝姓名、生日、照片或定位。活动记录保存在本机浏览器；更换设备或清除浏览器数据后可能无法恢复。</div>
 </section>
-
-<div class="footer">宝宝成长乐园 · V5.1 家庭启蒙体验版<br>V5.1 · 蒙特梭利写实启蒙体验。游戏用于亲子共同探索，不是智力测验，也不能替代真实玩耍、阅读、户外活动与交流。</div>
+<div class="footer">宝宝成长乐园 · V6.1 真实声音版<br>为亲子共同探索而设计。内容不构成智力测验或医学、教育诊断，也不能替代真实玩耍、阅读、户外活动与交流。</div>
 </div>
 <script>
-const photo=(id,w=800)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
-const bank={
+const img=(id,w=900)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
+const library={
  animals:[
-  {name:"小猫",emoji:"🐱",img:photo("photo-1573865526739-10659fec78a5")},
-  {name:"小狗",emoji:"🐶",img:photo("photo-1552053831-71594a27632d")},
-  {name:"兔子",emoji:"🐰",img:photo("photo-1585110396000-c9ffd4e4b308")},
-  {name:"大象",emoji:"🐘",img:photo("photo-1564760055775-d63b17a55c44")},
-  {name:"熊猫",emoji:"🐼",img:photo("photo-1564349683136-77e08dba1ef7")},
-  {name:"狮子",emoji:"🦁",img:photo("photo-1546182990-dffeafbe841d")},
-  {name:"鸭子",emoji:"🦆",img:photo("photo-1555852095-64e7428df0fa")},
-  {name:"马",emoji:"🐴",img:photo("photo-1553284965-83fd3e82fa5a")}
+  {name:"小猫",emoji:"🐱",key:"cat",img:img("photo-1573865526739-10659fec78a5"),sound:"喵喵"},
+  {name:"小狗",emoji:"🐶",key:"dog",img:img("photo-1552053831-71594a27632d"),sound:"汪汪"},
+  {name:"小鸭",emoji:"🦆",key:"duck",img:img("photo-1555852095-64e7428df0fa"),sound:"嘎嘎"},
+  {name:"奶牛",emoji:"🐮",key:"cow",img:img("photo-1516467508483-a7212fabe31a"),sound:"哞哞"},
+  {name:"小鸟",emoji:"🐦",key:"bird",img:img("photo-1444464666168-49d633b86797"),sound:"啾啾"},
+  {name:"小羊",emoji:"🐑",key:"sheep",img:img("photo-1484557985045-edf25e08da73"),sound:"咩咩"}
  ],
  fruits:[
-  {name:"苹果",emoji:"🍎",img:photo("photo-1560806887-1e4cd0b6cbd6")},
-  {name:"香蕉",emoji:"🍌",img:photo("photo-1571771894821-ce9b6c11b08e")},
-  {name:"草莓",emoji:"🍓",img:photo("photo-1464965911861-746a04b4bca6")},
-  {name:"橙子",emoji:"🍊",img:photo("photo-1547514701-42782101795e")},
-  {name:"西瓜",emoji:"🍉",img:photo("photo-1519996529931-28324d7a630e")},
-  {name:"葡萄",emoji:"🍇",img:photo("photo-1537640538966-79f369143f8f")}
- ],
- transport:[
-  {name:"汽车",emoji:"🚗",img:photo("photo-1503376780353-7e6692767b70")},
-  {name:"火车",emoji:"🚆",img:photo("photo-1474487548417-781cb71495f3")},
-  {name:"飞机",emoji:"✈️",img:photo("photo-1436491865332-7a61a109cc05")},
-  {name:"轮船",emoji:"🚢",img:photo("photo-1494783367193-149034c05e8f")}
+  {name:"苹果",emoji:"🍎",key:"apple",img:img("photo-1560806887-1e4cd0b6cbd6")},
+  {name:"香蕉",emoji:"🍌",key:"banana",img:img("photo-1571771894821-ce9b6c11b08e")},
+  {name:"草莓",emoji:"🍓",key:"strawberry",img:img("photo-1464965911861-746a04b4bca6")},
+  {name:"橙子",emoji:"🍊",key:"orange",img:img("photo-1547514701-42782101795e")},
+  {name:"西瓜",emoji:"🍉",key:"watermelon",img:img("photo-1519996529931-28324d7a630e")},
+  {name:"葡萄",emoji:"🍇",key:"grape",img:img("photo-1537640538966-79f369143f8f")}
  ],
  objects:[
-  {name:"球",emoji:"⚽",img:photo("photo-1574629810360-7efbbe195018")},
-  {name:"书",emoji:"📚",img:photo("photo-1507842217343-583bb7270b66")},
-  {name:"鞋子",emoji:"👟",img:photo("photo-1542291026-7eec264c27ff")},
-  {name:"杯子",emoji:"🥤",img:photo("photo-1514228742587-6b1558f4f6f0")}
+  {name:"球",emoji:"⚽",key:"ball",img:img("photo-1574629810360-7efbbe195018")},
+  {name:"书",emoji:"📚",key:"book",img:img("photo-1507842217343-583bb7270b66")},
+  {name:"杯子",emoji:"🥛",key:"cup",img:img("photo-1514228742587-6b1558f4f6f0")},
+  {name:"积木",emoji:"🧱",key:"blocks",img:img("photo-1596461404969-9ae70f2830c1")},
+  {name:"鞋子",emoji:"👟",key:"shoes",img:img("photo-1542291026-7eec264c27ff")},
+  {name:"雨伞",emoji:"☂️",key:"umbrella",img:img("photo-1519681393784-d120267933ba")}
+ ],
+ transport:[
+  {name:"汽车",emoji:"🚗",key:"car",img:img("photo-1503376780353-7e6692767b70")},
+  {name:"火车",emoji:"🚆",key:"train",img:img("photo-1474487548417-781cb71495f3")},
+  {name:"飞机",emoji:"✈️",key:"plane",img:img("photo-1436491865332-7a61a109cc05")},
+  {name:"轮船",emoji:"🚢",key:"ship",img:img("photo-1494783367193-149034c05e8f")}
+ ],
+ nature:[
+  {name:"树",emoji:"🌳",key:"tree",img:img("photo-1448375240586-882707db888b")},
+  {name:"花",emoji:"🌼",key:"flower",img:img("photo-1490750967868-88aa4486c946")},
+  {name:"海洋",emoji:"🌊",key:"sea",img:img("photo-1507525428034-b723cf961d3e")},
+  {name:"山",emoji:"⛰️",key:"mountain",img:img("photo-1464822759023-fed622ff2c3b")}
  ]
 };
-const games=[
- // 1～2岁：少量、直观、以感官探索为主
- {id:"animalSound",title:"听声音猜动物",desc:"听一听动物的声音，再看看真实动物照片。",age:1,kind:"animals",cover:bank.animals[1],special:true},
- {id:"piano",title:"宝宝小钢琴",desc:"自由敲击琴键，或听一段自动演奏。",age:1,kind:"objects",cover:{name:"钢琴",emoji:"🎹",img:photo("photo-1520523839897-bd0b52f945a0")},special:true},
- {id:"english",title:"英语初体验",desc:"听听简单英文单词，认识身边事物。",age:1,kind:"fruits",cover:bank.fruits[0],special:true},
- {id:"shapes",title:"认识形状",desc:"认识圆形、方形和三角形。",age:1,kind:"objects",cover:{name:"形状积木",emoji:"🟠",img:photo("photo-1560961911-ba7ef651a56c")},special:true},
- // 2～3岁：熟悉物品、颜色与配对
- {id:"fruit",title:"水果认一认",desc:"观察真实水果，听名称、找图片。",age:2,kind:"fruits",cover:bank.fruits[2],tip:"如果家里有同样的水果，可以拿出来让宝宝摸一摸、闻一闻。"},
- {id:"home",title:"生活用品",desc:"认识家里的常见物品。",age:2,kind:"objects",cover:bank.objects[1],tip:"玩完后可以在家里找一找真实物品。"},
- {id:"vehicle",title:"交通工具",desc:"认识汽车、火车和飞机。",age:2,kind:"transport",cover:bank.transport[0],tip:"一起说说交通工具在哪里见过、它们怎么移动。"},
- // 3～4岁：观察、比较、记忆
- {id:"bigsmall",title:"比较大小",desc:"观察图片，找出指定的动物或物品。",age:3,kind:"animals",cover:bank.animals[4],tip:"用两件真实玩具比较大小，比屏幕练习更直观。"},
- {id:"matchPairs",title:"图片配对",desc:"翻看图片，找到相同的伙伴。",age:3,kind:"animals",cover:bank.animals[0],special:true},
- {id:"sort",title:"分类观察",desc:"观察动物、食物和日常物品的不同。",age:3,kind:"objects",cover:bank.objects[0],tip:"请孩子说说这些物品有什么相同或不同。"},
- // 4～5岁：数量、规律与语言
- {id:"count",title:"数量小发现",desc:"看图说一说，比较多少。",age:4,kind:"fruits",cover:bank.fruits[1],tip:"数数时用手指逐个点，避免只背数字。"},
- {id:"sequence",title:"规律观察",desc:"观察图片细节，发现相同与不同。",age:4,kind:"transport",cover:bank.transport[1],tip:"先让孩子说出自己发现的规律，再给提示。"},
- {id:"color",title:"颜色小侦探",desc:"从真实照片中找出指定颜色。",age:4,kind:"fruits",cover:bank.fruits[0],tip:"说颜色时可以联系衣服、玩具或周围环境。"},
- // 5～6岁：表达、理解与综合观察
- {id:"story",title:"看图讲故事",desc:"观察真实照片，讲讲你看到了什么。",age:5,kind:"animals",cover:bank.animals[1],tip:"没有标准答案，鼓励孩子表达自己的想法。"},
- {id:"english",title:"英语词汇复习",desc:"听英文、看图片，说出熟悉的单词。",age:5,kind:"fruits",cover:bank.fruits[0],special:true},
- {id:"realWorld",title:"生活观察任务",desc:"完成一个需要和家长一起探索的小任务。",age:5,kind:"objects",cover:bank.objects[1],special:true}
+const ages=[
+ {age:1,label:"感官探索",items:[
+  ["animal","动物声音博物馆","听一听动物的趣味声音，找到对应的真实照片。","animals"],
+  ["piano","宝宝音乐厅","自由弹奏琴键，也可以跟着灯光听旋律。","piano"],
+  ["english","我的第一组英语","从 apple、cat 等熟悉词语开始听和看。","english"],
+  ["shape","形状初体验","认识圆形、方形和三角形。","shape"],
+  ["pair","找一找相同图片","在简单配对中发现相同的伙伴。","pair"]
+ ]},
+ {age:2,label:"认知启蒙",items:[
+  ["fruit","水果小市场","认识水果的名字、颜色和外形。","fruit"],
+  ["home","生活用品探索","看看家里常见的物品，听听它们叫什么。","home"],
+  ["vehicle","交通工具出发啦","认识汽车、火车、飞机和轮船。","vehicle"],
+  ["color","颜色发现","从真实照片里找出指定颜色。","color"],
+  ["pair","图片配对","找到相同的水果和生活物品。","pair"]
+ ]},
+ {age:3,label:"逻辑发现",items:[
+  ["size","大和小","比较动物和物品的大小。","size"],
+  ["memory","记忆小花园","看一看、记一记，再找到刚才出现的图片。","memory"],
+  ["sort","分类观察","把动物、水果和日常物品分分类。","sort"],
+  ["count","数一数","从 1 到 5，跟着图片一起点数。","count"],
+  ["pattern","发现规律","观察图案，选出接下来的一项。","pattern"]
+ ]},
+ {age:4,label:"思维进阶",items:[
+  ["count","数量小侦探","数一数图片中的物品有几个。","count"],
+  ["pattern","规律研究所","发现颜色、形状和物品排列的规律。","pattern"],
+  ["story","故事小剧场","观察场景，选择故事接下来可能发生什么。","story"],
+  ["english","英语探索卡","认识更多动物、自然和生活英语词汇。","english"],
+  ["nature","自然观察员","观察自然照片，发现季节和环境线索。","nature"]
+ ]},
+ {age:5,label:"综合探索",items:[
+  ["logic","小小逻辑家","根据线索找出合适的答案。","logic"],
+  ["story","我来讲故事","观察图片，选择角色和情节，组织自己的故事。","story"],
+  ["count","数字与数量","练习 1 到 10 的点数和数量对应。","count"],
+  ["nature","自然小侦探","从图片线索认识动物和自然环境。","nature"],
+  ["english","英语词汇世界","听发音、看图片，复习常见英文词汇。","english"]
+ ]}
 ];
-let selectedAge=1,currentGame=null,round=0,answered=false,voice=true,played=Number(localStorage.getItem("bw_played")||0),stars=Number(localStorage.getItem("bw_stars")||0);
+const ageNames={1:"1～2岁",2:"2～3岁",3:"3～4岁",4:"4～5岁",5:"5～6岁"};
+const tips={
+ animal:"亲子提示：先一起模仿声音，再指认动物。优先使用开放授权的真实动物录音；个别动物暂以备用音效呈现。",
+ piano:"亲子提示：让宝宝自由探索高低音，不要求弹出完整旋律。自动演奏时可以一起轻轻拍手。",
+ english:"亲子提示：每次两三个词就足够。把单词和身边实物联系起来，不要求宝宝立刻跟读。",
+ shape:"亲子提示：找找家里的圆盘、方盒和三角形图案。屏幕只是开始，真实物品探索更重要。",
+ pair:"亲子提示：可以先一起指认图片，再找相同的一对。不需要计时，也不必追求全部完成。",
+ fruit:"亲子提示：如果家里有相同水果，可以拿出来摸一摸、闻一闻，注意食物过敏与吞咽安全。",
+ home:"亲子提示：和宝宝一起指认熟悉物品，避免拿取尖锐、烫或细小物件。",
+ vehicle:"亲子提示：聊聊在哪里见过这些交通工具，也可以模仿它们的声音。",
+ color:"亲子提示：把屏幕里的颜色带到现实生活，找一找衣服、玩具或家中的颜色。",
+ size:"亲子提示：拿两件安全玩具比较大小，让孩子用手比一比。",
+ memory:"亲子提示：如果觉得难，可以减少图片数量；重点是观察和回忆过程。",
+ sort:"亲子提示：允许孩子用自己的理由分类，再一起说说不同之处。",
+ count:"亲子提示：边数边用手指逐个点，不需要追求速度。",
+ pattern:"亲子提示：先请孩子说出发现的规律，再邀请他预测下一项。",
+ story:"亲子提示：没有唯一答案，鼓励孩子讲出自己的理由和想象。",
+ nature:"亲子提示：可以把看到的树、花、海洋与生活里的真实环境联系起来。",
+ logic:"亲子提示：用提问引导孩子观察线索，不要急着直接告诉答案。"
+};
 const $=id=>document.getElementById(id);
-function safeImg(item){return `<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.emoji-fallback').style.display='grid'"><div class="emoji-fallback" style="display:none">${item.emoji}</div>`}
-function speak(t){if(!voice||!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.82;speechSynthesis.speak(u)}
-function renderStats(){$("played").textContent=played;$("stars").textContent="⭐ "+stars}
-// Keep the activity panel directly under the section heading so it opens in place.
-const gameGrid=$("games");
-const gameHeading=gameGrid.previousElementSibling;
-gameGrid.parentNode.insertBefore($("workspace"),gameGrid);
-gameGrid.parentNode.insertBefore($("specialWork"),gameGrid);
-function renderGames(){ $("games").innerHTML="";$("workspace").classList.remove("show");$("specialWork").classList.remove("show");gameGrid.style.display="grid";let shown=games.filter(x=>x.age===selectedAge);$("gameCount").textContent=shown.length;shown.forEach(g=>{let b=document.createElement("button");b.className="game-card";b.innerHTML=`<div class="game-photo">${safeImg(g.cover)}</div><div class="game-info"><b>${g.title}</b><small>${g.desc}</small><div class="game-meta"><span class="age-tag">${g.age===1?"1～2岁":g.age===2?"2～3岁":g.age===3?"3～4岁":g.age===4?"4～5岁":"5～6岁"}</span><span class="go">开始玩 →</span></div></div>`;b.addEventListener("click",()=>startGame(g));$("games").appendChild(b)});$("listTitle").textContent=["","1～2岁 · 感知探索","2～3岁 · 认知启蒙","3～4岁 · 逻辑发现","4～5岁 · 思维进阶","5～6岁 · 综合探索"][selectedAge]}
-function startGame(g){if(g.special){startSpecialGame(g);return}currentGame=g;round=0;answered=false;$("specialWork").classList.remove("show");$("workspace").classList.add("show");gameGrid.style.display="none";nextRound()}
-function nextRound(){if(!currentGame)return;answered=false;let pool=bank[currentGame.kind];let target=pool[Math.floor(Math.random()*pool.length)];let opts=[target,...pool.filter(x=>x!==target).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);currentGame.target=target;currentGame.opts=opts;$("gameTitle").textContent=currentGame.title;$("gameDesc").textContent=currentGame.desc;$("gameAge").textContent=["","1～2岁","2～3岁","3～4岁","4～5岁","5～6岁"][currentGame.age];$("targetImg").src=target.img;$("targetImg").alt=target.name;$("prompt").textContent=currentGame.id==="color"?"找出："+target.name:currentGame.id==="count"?"看看这是什么？":target.name+"在哪里？";$("feedback").textContent="慢慢看一看，选一张图片吧！";$("options").innerHTML="";opts.forEach((it,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML=`${safeImg(it)}<span>${it.name}</span>`;b.addEventListener("click",()=>choose(it,b));$("options").appendChild(b)});$("tip").innerHTML="<b>👨‍👩‍👧 亲子小提示</b><br>"+currentGame.tip;speak(currentGame.id==="color"?"找到"+target.name:target.name+"在哪里？")}
-function choose(it,b){if(answered)return;if(it===currentGame.target){answered=true;played++;stars++;localStorage.setItem("bw_played",played);localStorage.setItem("bw_stars",stars);renderStats();b.classList.add("correct");$("feedback").textContent="太棒啦！这是"+it.name+"！🌟";speak("太棒啦，这是"+it.name);document.querySelectorAll(".option").forEach(x=>x.disabled=true)}else{$("feedback").textContent="再仔细看看，我们一起找。💛";b.classList.add("wrong");speak("再看看")}}
-$("next").addEventListener("click",()=>{if(!answered){$("feedback").textContent="可以先试着选一张哦，也可以请家长帮忙。";return}round++;nextRound()});
-$("hear").addEventListener("click",()=>{if(currentGame)speak(currentGame.target.name)});
-$("back").addEventListener("click",()=>{$("workspace").classList.remove("show");gameGrid.style.display="grid"});
-document.querySelectorAll(".age").forEach(b=>b.addEventListener("click",()=>{selectedAge=Number(b.dataset.age);document.querySelectorAll(".age").forEach(x=>x.classList.toggle("active",x===b));renderGames()}));
-$("parentToggle").addEventListener("click",()=>{$("parentPanel").classList.toggle("show");$("parentPanel").scrollIntoView({behavior:"smooth",block:"nearest"})});
-$("soundToggle").addEventListener("click",()=>{voice=!voice;$("soundToggle").textContent=voice?"🔊 语音开":"🔇 语音关";if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel()});
-
-let audioCtx=null, songTimer=null, activeEnglish=null, activeAnimal=null;
-function ctx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
-function tone(freq,duration=.28,type="sine",gain=.16,when=0){const c=ctx(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+when;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.03)}
-function animalSound(key){
- const c=ctx(),now=c.currentTime;
- if(key==="cat"){const o=c.createOscillator(),g=c.createGain();o.type="sawtooth";o.frequency.setValueAtTime(650,now);o.frequency.linearRampToValueAtTime(980,now+.13);o.frequency.linearRampToValueAtTime(420,now+.48);g.gain.setValueAtTime(.001,now);g.gain.linearRampToValueAtTime(.12,now+.05);g.gain.linearRampToValueAtTime(.001,now+.52);o.connect(g);g.connect(c.destination);o.start();o.stop(now+.55)}
- else if(key==="dog"){[0,.25,.52].forEach((t,i)=>tone(i===1?170:220,.13,"square",.12,t))}
- else if(key==="duck"){[0,.18,.38].forEach((t)=>{tone(420,.13,"triangle",.13,t);tone(310,.12,"triangle",.10,t+.08)})}
- else if(key==="cow"){tone(145,.55,"sawtooth",.12);tone(110,.42,"sawtooth",.09,.35)}
- else if(key==="bird"){[0,.16,.32,.48].forEach((t,i)=>tone(1050+i%2*240,.11,"sine",.10,t))}
- else if(key==="sheep"){[0,.2].forEach(t=>{tone(500,.2,"triangle",.10,t);tone(380,.18,"triangle",.08,t+.12)})}
+const safeStore={getItem(k){try{return window.localStorage.getItem(k)}catch(e){return null}},setItem(k,v){try{window.localStorage.setItem(k,v)}catch(e){}},removeItem(k){try{window.localStorage.removeItem(k)}catch(e){}}};
+let selectedAge=1,current=null,voice=true,played=+(safeStore.getItem("bww_played")||0),stars=+(safeStore.getItem("bww_stars")||0),log=(()=>{try{return JSON.parse(safeStore.getItem("bww_log")||"[]")}catch(e){return []}})();
+let audio=null,songTimer=null,round=0,answer=null,firstPair=null,matched=0,animalAudio=null;
+const realSounds={
+ cat:{url:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Meow.ogg",credit:"Dan Crosby · CC BY-SA 3.0",page:"https://commons.wikimedia.org/wiki/File:Meow.ogg"},
+ dog:{url:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Sound-of-dog.ogg",credit:"Kriplozoik · CC BY-SA 2.5",page:"https://commons.wikimedia.org/wiki/File:Sound-of-dog.ogg"},
+ duck:{url:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Ducks_snatching.ogg",credit:"Bert76 · CC0",page:"https://commons.wikimedia.org/wiki/File:Ducks_snatching.ogg"},
+ bird:{url:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bird_singing.ogg",credit:"jc · Public domain",page:"https://commons.wikimedia.org/wiki/File:Bird_singing.ogg"},
+ sheep:{url:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Mudchute_lamb_1.ogg",credit:"Secretlondon · CC BY-SA 2.5",page:"https://commons.wikimedia.org/wiki/File:Mudchute_lamb_1.ogg"}
+};
+function playRealAnimal(key){
+ const item=realSounds[key];
+ if(!item){animalTone(key);$("feedback").textContent="这只动物的真实录音还在补充中，先听趣味音效。";return}
+ if(animalAudio){animalAudio.pause();animalAudio.currentTime=0}
+ animalAudio=new Audio(item.url);animalAudio.preload="none";animalAudio.volume=.75;
+ const p=animalAudio.play();
+ if(p&&p.catch)p.catch(()=>{animalTone(key);$("feedback").textContent="真实录音暂时无法加载，已播放备用音效。"});
+ else $("feedback").textContent="正在播放真实动物录音。";
 }
-const animalSet=[
- {key:"cat",name:"小猫",emoji:"🐱",img:photo("photo-1573865526739-10659fec78a5"),sound:"喵喵"},
- {key:"dog",name:"小狗",emoji:"🐶",img:photo("photo-1552053831-71594a27632d"),sound:"汪汪"},
- {key:"duck",name:"小鸭",emoji:"🦆",img:photo("photo-1555852095-64e7428df0fa"),sound:"嘎嘎"},
- {key:"cow",name:"奶牛",emoji:"🐮",img:photo("photo-1516467508483-a7212fabe31a"),sound:"哞哞"},
- {key:"bird",name:"小鸟",emoji:"🐦",img:photo("photo-1444464666168-49d633b86797"),sound:"啾啾"},
- {key:"sheep",name:"小羊",emoji:"🐑",img:photo("photo-1484557985045-edf25e08da73"),sound:"咩咩"}
-];
-const englishSet=[
- {word:"apple",cn:"苹果",emoji:"🍎",img:photo("photo-1560806887-1e4cd0b6cbd6"),say:"apple"},
- {word:"banana",cn:"香蕉",emoji:"🍌",img:photo("photo-1571771894821-ce9b6c11b08e"),say:"banana"},
- {word:"cat",cn:"小猫",emoji:"🐱",img:photo("photo-1573865526739-10659fec78a5"),say:"cat"},
- {word:"dog",cn:"小狗",emoji:"🐶",img:photo("photo-1552053831-71594a27632d"),say:"dog"},
- {word:"ball",cn:"球",emoji:"⚽",img:photo("photo-1574629810360-7efbbe195018"),say:"ball"},
- {word:"milk",cn:"牛奶",emoji:"🥛",img:photo("photo-1550583724-b2692b85b150"),say:"milk"}
-];
-function speakEnglish(word){if(!("speechSynthesis"in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang="en-US";u.rate=.72;u.pitch=1.08;speechSynthesis.speak(u)}
-function startSpecialGame(g){
- $("workspace").classList.remove("show");$("specialWork").classList.add("show");$("specialWork").scrollIntoView({behavior:"smooth",block:"start"});
- $("specialTitle").textContent=g.title;$("specialDesc").textContent=g.desc;$("specialBadge").textContent=["","1～2岁","2～3岁","3～4岁","4～5岁","5～6岁"][g.age];
- ["animalMode","pianoMode","englishMode","shapeMode","matchMode","realWorldMode"].forEach(id=>$(id).style.display="none");
- if(g.id==="animalSound"){ $("animalMode").style.display="block";setupAnimalGame(); }
- if(g.id==="piano"){ $("pianoMode").style.display="block";setupPiano(); }
- if(g.id==="english"){ $("englishMode").style.display="block";setupEnglish(); }
- if(g.id==="shapes"){ $("shapeMode").style.display="block";setupShapes(); }
- if(g.id==="matchPairs"){ $("matchMode").style.display="block";setupMatch(); }
- if(g.id==="realWorld"){ $("realWorldMode").style.display="block";setupRealWorld(); }
-}
-function setupAnimalGame(){
- activeAnimal=animalSet[Math.floor(Math.random()*animalSet.length)];
- $("animalChoices").innerHTML=animalSet.map(a=>`<button class="sound-card" data-key="${a.key}"><img src="${a.img}" alt="${a.name}" loading="lazy"><b>${a.name}</b><small>点我选择</small></button>`).join("");
- $("animalChoices").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
-  if(b.dataset.key===activeAnimal.key){b.classList.add("active");$("animalFeedback").textContent="答对啦！"+activeAnimal.sound+"！🌟";speak("答对啦！"+activeAnimal.name);recordActivity("听声音猜动物");setTimeout(setupAnimalGame,1300)}
-  else {$("animalFeedback").textContent="再听一听哦，我们一起找。💛";animalSound(b.dataset.key)}
- }));
- $("animalFeedback").textContent="准备好了吗？先听声音，再选动物。";
-}
-$("playAnimalSound").addEventListener("click",()=>{if(activeAnimal){animalSound(activeAnimal.key);$("animalFeedback").textContent="听到了吗？谁在叫呢？"}});
-$("showAnimalHint").addEventListener("click",()=>{if(activeAnimal)$("animalFeedback").textContent="提示："+activeAnimal.sound+"！"});
-function setupPiano(){
- const notes=[261.63,293.66,329.63,349.23,392,440,493.88,523.25],names=["Do","Re","Mi","Fa","Sol","La","Si","Do"];
- $("pianoKeys").innerHTML=notes.map((n,i)=>`<button class="piano-key" data-note="${n}" aria-label="${names[i]}">${names[i]}</button>`).join("");
- $("pianoKeys").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{tone(Number(b.dataset.note),.42,"sine",.18);b.classList.add("playing");setTimeout(()=>b.classList.remove("playing"),180);$("pianoFeedback").textContent="叮！听听这个音。"}));
-}
-$("autoSong").addEventListener("click",()=>{stopSong();const seq=[0,0,4,4,5,5,4,3,3,2,2,1,1,0,4,4,3,3,2,2,1,4,4,3,3,2,2,1,0,0,4,4,5,5,4,3,3,2,2,1,1,0],notes=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];let i=0;$("pianoFeedback").textContent="小星星开始演奏啦 ✨";songTimer=setInterval(()=>{if(i>=seq.length){stopSong();$("pianoFeedback").textContent="演奏结束啦，再来一次吧！";return}tone(notes[seq[i]],.34,"sine",.15);const key=$("pianoKeys").children[seq[i]];if(key){key.classList.add("playing");setTimeout(()=>key.classList.remove("playing"),170)}i++},390)});
+function speak(text,lang="zh-CN"){if(!voice||!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=lang==="en-US"?.78:.88;speechSynthesis.speak(u)}
+function record(name){played++;stars++;log.unshift({name,time:new Date().toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})});log=log.slice(0,16);safeStore.setItem("bww_played",played);safeStore.setItem("bww_stars",stars);safeStore.setItem("bww_log",JSON.stringify(log));renderMetrics();renderParent()}
+function renderMetrics(){$("played").textContent=played;$("stars").textContent="✦ "+stars;$("parentPlayed").textContent=played;$("parentStars").textContent=stars}
+function renderParent(){$("recentLog").innerHTML=log.length?log.slice(0,7).map(x=>`• ${x.name} <span style="color:#9aa397">(${x.time})</span>`).join("<br>"):"还没有记录，选一个活动开始吧。";$("parentDays").textContent=safeStore.getItem("bww_first")?Math.max(1,Math.ceil((Date.now()-+safeStore.getItem("bww_first"))/86400000)):1}
+function renderGames(){const stage=ages[selectedAge-1];$("games").innerHTML="";$("gameCount").textContent=stage.items.length;$("stageLabel").textContent=stage.label+" · "+ageNames[selectedAge];$("gamesTitle").textContent=ageNames[selectedAge]+" · 精选探索";stage.items.forEach(([type,title,desc,kind])=>{const cover=coverFor(type,kind);let b=document.createElement("button");b.className="game-card";b.innerHTML=`<div class="photo"><img loading="lazy" src="${cover.img}" alt="${cover.name}"></div><div class="game-content"><h4>${title}</h4><p>${desc}</p><div class="game-foot"><span class="tag">${ageNames[selectedAge]}</span><span class="start">开始探索 →</span></div></div>`;b.addEventListener("click",()=>startGame(type,title,desc));$("games").appendChild(b)});$("ageTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("active",+b.dataset.age===selectedAge));}
+function coverFor(type,kind){if(type==="piano")return{name:"钢琴",img:img("photo-1520523839897-bd0b52f945a0")};if(type==="shape")return{name:"形状积木",img:img("photo-1560961911-ba7ef651a56c")};if(type==="animal")return library.animals[1];if(type==="english")return library.fruits[0];if(type==="pair"||type==="memory")return library.animals[0];if(type==="fruit")return library.fruits[2];if(type==="home")return library.objects[1];if(type==="vehicle")return library.transport[0];if(type==="color")return library.fruits[0];if(type==="size")return library.animals[3];if(type==="sort")return library.objects[0];if(type==="count")return library.fruits[1];if(type==="pattern")return library.objects[3];if(type==="story")return library.nature[0];if(type==="nature")return library.nature[2];if(type==="logic")return library.transport[1];return library[kind]?.[0]||library.animals[0]}
+function button(label,cls,fn){let b=document.createElement("button");b.className=cls;b.textContent=label;b.addEventListener("click",fn);return b}
+function startGame(type,title,desc){current={type,title,desc};round=0;firstPair=null;matched=0;$("games").style.display="none";$("gamePanel").classList.add("show");$("panelAge").textContent=ageNames[selectedAge];$("gameTitle").textContent=title;$("gameDesc").textContent=desc;$("parentTip").innerHTML="<b>亲子小提示：</b>"+(tips[type]||"陪宝宝一起观察和探索。");$("gameActions").innerHTML="";$("playArea").innerHTML="";$("feedback").textContent="";drawGame();$("gamePanel").scrollIntoView({behavior:"smooth",block:"start"})}
+function finish(msg="探索完成啦！"){ $("feedback").textContent=msg;record(current.title)}
+function drawGame(){let t=current.type;if(t==="animal")drawAnimal();else if(t==="piano")drawPiano();else if(t==="english")drawEnglish();else if(t==="shape")drawShape();else if(t==="pair")drawPairs(false);else if(t==="memory")drawPairs(true);else if(t==="fruit")drawChoice("fruits","找一找："+pick(library.fruits).name);else if(t==="home")drawChoice("objects","听一听，再找出这个物品");else if(t==="vehicle")drawChoice("transport","找出这个交通工具");else if(t==="color")drawColor();else if(t==="size")drawSize();else if(t==="sort")drawSort();else if(t==="count")drawCount();else if(t==="pattern")drawPattern();else if(t==="story")drawStory();else if(t==="nature")drawNature();else if(t==="logic")drawLogic()}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function makeChoices(items,correct,question){$("playArea").innerHTML=`<div class="prompt">${question}</div><div class="choices" id="choices"></div>`;items.forEach(item=>{let b=document.createElement("button");b.className="choice";b.innerHTML=`<img src="${item.img}" alt="${item.name}"><b>${item.name}</b>`;b.addEventListener("click",()=>{if(b.classList.contains("correct"))return;if(item.key===correct.key){b.classList.add("correct");$("feedback").textContent="找到了！一起说出它的名字吧。";record(current.title);[...$("choices").children].forEach(x=>x.disabled=true)}else{$("feedback").textContent="再看看图片的细节，我们一起找。";b.classList.add("wrong")}});$("choices").appendChild(b)})}
+function drawAnimal(){let animal=pick(library.animals);answer=animal;$("playArea").innerHTML=`<div class="prompt">先听声音，再找出动物朋友</div><div class="action-row"><button class="primary" id="soundBtn">🔊 播放真实录音</button></div><div class="choices" id="choices"></div><p style="text-align:center;color:#8a9387;font-size:11px">优先播放开放授权的真实录音；网络不可用时使用备用趣味音效。</p>`;let opts=[animal,...library.animals.filter(x=>x!==animal).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);opts.forEach(x=>{let b=document.createElement("button");b.className="choice";b.innerHTML=`<img src="${x.img}" alt="${x.name}"><b>${x.name}</b>`;b.onclick=()=>{if(x===animal){b.classList.add("correct");$("feedback").textContent="对啦！"+x.name+"会"+x.sound+"。";record(current.title);[...$("choices").children].forEach(z=>z.disabled=true)}else{$("feedback").textContent="再听一次，看看是谁的声音。";b.classList.add("wrong")}};$("choices").appendChild(b)});$("soundBtn").onclick=()=>{playRealAnimal(animal.key);}}
+function audioCtx(){if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();return audio}
+function tone(freq,dur=.25,type="sine",gain=.12,delay=0){let c=audioCtx(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.04)}
+function animalTone(key){if(key==="cat"){tone(700,.25,"sawtooth",.08);tone(480,.28,"sawtooth",.07,.22)}else if(key==="dog"){tone(180,.12,"square",.1);tone(230,.12,"square",.1,.2)}else if(key==="duck"){tone(430,.12,"triangle",.1);tone(330,.14,"triangle",.1,.18)}else if(key==="cow"){tone(135,.5,"sawtooth",.1)}else if(key==="bird"){tone(1100,.1,"sine",.08);tone(1350,.1,"sine",.08,.16)}else{tone(500,.25,"triangle",.09);tone(370,.2,"triangle",.08,.18)}}
+function drawPiano(){let notes=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];$("playArea").innerHTML=`<div class="prompt">自由弹奏，听听音高的变化</div><div class="piano" id="keys"></div><div class="action-row"><button class="primary" id="songBtn">▶ 自动演奏：小星星</button><button class="secondary" id="stopBtn">停止</button></div>`;notes.forEach((n,i)=>{let b=button(["Do","Re","Mi","Fa","Sol","La","Si","Do"][i],"key",()=>{tone(n,.42,"sine",.18);b.classList.add("playing");setTimeout(()=>b.classList.remove("playing"),180)});$("keys").appendChild(b)});$("songBtn").onclick=()=>{stopSong();let seq=[0,0,4,4,5,5,4,3,3,2,2,1,1,0,4,4,3,3,2,2,1,4,4,3,3,2,2,1,0,0,4,4,5,5,4];let i=0;songTimer=setInterval(()=>{if(i>=seq.length){stopSong();$("feedback").textContent="演奏结束啦，再来一次吧。";return}let k=seq[i];tone(notes[k],.34,"sine",.15);let el=$("keys").children[k];el.classList.add("playing");setTimeout(()=>el.classList.remove("playing"),170);i++},390);$("feedback").textContent="跟着亮起的琴键一起听。"};$("stopBtn").onclick=stopSong}
 function stopSong(){if(songTimer){clearInterval(songTimer);songTimer=null}}
-$("stopSong").addEventListener("click",()=>{stopSong();$("pianoFeedback").textContent="音乐暂停啦。"});
-function setupEnglish(){
- $("englishCards").innerHTML=englishSet.map((w,i)=>`<button class="english-card" data-index="${i}"><img src="${w.img}" alt="${w.cn}" loading="lazy"><b>${w.word}</b><small>${w.cn}</small></button>`).join("");
- $("englishCards").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeEnglish=englishSet[Number(b.dataset.index)];$("englishCards").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));speakEnglish(activeEnglish.say);$("englishFeedback").textContent=activeEnglish.word+" — "+activeEnglish.cn;recordActivity("英语启蒙："+activeEnglish.word)}));
- activeEnglish=englishSet[0];$("englishFeedback").textContent="点一张卡片，听听英文怎么说。";
-}
-$("englishRepeat").addEventListener("click",()=>{if(activeEnglish)speakEnglish(activeEnglish.say)});
-$("englishChinese").addEventListener("click",()=>{if(activeEnglish)speak(activeEnglish.cn)});
-$("specialBack").addEventListener("click",()=>{stopSong();$("specialWork").classList.remove("show");gameGrid.style.display="grid"});
-
-
-// V5 local progress and parent dashboard
-let activityLog=JSON.parse(localStorage.getItem("bw_activity_log")||"[]");
-let sessionStarted=Date.now();
-function recordActivity(title){
- played++;stars++;
- localStorage.setItem("bw_played",played);localStorage.setItem("bw_stars",stars);
- activityLog.unshift({title,at:new Date().toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})});
- activityLog=activityLog.slice(0,12);localStorage.setItem("bw_activity_log",JSON.stringify(activityLog));
- renderStats();renderParent();
-}
-function renderParent(){
- if(!$("parentPlayed"))return;
- $("parentPlayed").textContent=played;$("parentStars").textContent=stars;
- $("parentDays").textContent=localStorage.getItem("bw_first_day")?Math.max(1,Math.ceil((Date.now()-Number(localStorage.getItem("bw_first_day")))/86400000)):1;
- $("recentActivities").textContent=activityLog.length?activityLog.slice(0,5).map(x=>x.title+"（"+x.at+"）").join("、"):"还没有活动记录，选一个喜欢的游戏开始吧。";
-}
-if(!localStorage.getItem("bw_first_day"))localStorage.setItem("bw_first_day",String(Date.now()));
-function saveSettings(){
- localStorage.setItem("bw_voice",String(voice));
- localStorage.setItem("bw_tone",String($("toneSetting")?.checked!==false));
- localStorage.setItem("bw_reduce_motion",String($("reduceMotion")?.checked===true));
- localStorage.setItem("bw_screen_limit",$("screenLimit")?.value||"10");
-}
-voice=localStorage.getItem("bw_voice")!=="false";
-$("soundToggle").textContent=voice?"🔊 语音开":"🔇 语音关";
-$("voiceSetting").checked=voice;
-$("toneSetting").checked=localStorage.getItem("bw_tone")!=="false";
-$("reduceMotion").checked=localStorage.getItem("bw_reduce_motion")==="true";
-$("screenLimit").value=localStorage.getItem("bw_screen_limit")||"10";
-$("voiceSetting").addEventListener("change",e=>{voice=e.target.checked;saveSettings();$("soundToggle").textContent=voice?"🔊 语音开":"🔇 语音关"});
-["toneSetting","reduceMotion","screenLimit"].forEach(id=>$(id).addEventListener("change",saveSettings));
-$("resetProgress").addEventListener("click",()=>{
- if(!confirm("确定清除这台设备上的活动记录和星星吗？"))return;
- ["bw_played","bw_stars","bw_activity_log","bw_first_day"].forEach(k=>localStorage.removeItem(k));
- played=0;stars=0;activityLog=[];localStorage.setItem("bw_first_day",String(Date.now()));renderStats();renderParent();
-});
-renderParent();
-
-// Update completion handling to keep parent records.
-const oldChoose=choose;
-choose=function(it,b){
- if(answered)return;
- if(it===currentGame.target){
-  answered=true;recordActivity(currentGame.title);
-  b.classList.add("correct");$("feedback").textContent="太棒啦！这是"+it.name+"！🌿";speak("太棒啦，这是"+it.name);
-  document.querySelectorAll(".option").forEach(x=>x.disabled=true);
- }else{$("feedback").textContent="再仔细看看，我们一起找。💛";b.classList.add("wrong");speak("再看看")}
-};
-function setupShapes(){
- const shapes=[
-  {name:"圆形",symbol:"●",color:"#c87958",desc:"没有角，像球和盘子。"},
-  {name:"方形",symbol:"■",color:"#6d8a75",desc:"四条边，像小方盒。"},
-  {name:"三角形",symbol:"▲",color:"#7c8da6",desc:"三个角，像屋顶。"}
- ];
- $("shapeChoices").innerHTML=shapes.map((s,i)=>`<button class="sound-card" data-index="${i}"><span style="display:block;font-size:64px;color:${s.color};line-height:1.25">${s.symbol}</span><b>${s.name}</b><small>${s.desc}</small></button>`).join("");
- $("shapeChoices").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
-  $("shapeChoices").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
-  const s=shapes[Number(b.dataset.index)];$("shapeFeedback").textContent=s.name+"！"+s.desc;recordActivity("形状初体验");speak(s.name);
- }));
-}
-function setupMatch(){
- const pool=[animalSet[0],animalSet[1],animalSet[2]];
- const chosen=pool.slice(0,2);
- const tiles=[...chosen,...chosen].sort(()=>Math.random()-.5);
- let first=null,locked=false,found=0;
- $("matchBoard").innerHTML=tiles.map((a,i)=>`<button class="match-tile" data-index="${i}" data-key="${a.key}"><img src="${a.img}" alt="${a.name}"><small>点我看看</small></button>`).join("");
- $("matchBoard").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
-  if(locked||b.classList.contains("found")||b===first)return;
-  if(!first){first=b;b.classList.add("found");$("matchFeedback").textContent="再找一张一样的图片。";return}
-  if(first.dataset.key===b.dataset.key){
-   b.classList.add("found");found++;$("matchFeedback").textContent="找到一对啦！🌱";recordActivity("找相同图片");first=null;
-   if(found===2)$("matchFeedback").textContent="两对都找到了！和宝宝击个掌吧。";
-  }else{
-   locked=true;$("matchFeedback").textContent="这两张不一样，我们再看看。";
-   const prev=first;setTimeout(()=>{prev.classList.remove("found");b.classList.remove("found");first=null;locked=false},850);
-  }
- }));
-}
-const realWorldTasks=[
- "找一找家里有没有一个红色的东西。","找一找家里有没有一个圆圆的东西。","找一找宝宝常用的小杯子。","找一找一件柔软的衣服。","找一找一本有动物图片的书。","找一找一个可以安全敲出声音的物品。"
-];
-let currentRealTask=0;
-function setupRealWorld(){currentRealTask=Math.floor(Math.random()*realWorldTasks.length);$("realWorldPrompt").textContent=realWorldTasks[currentRealTask];$("realWorldFeedback").textContent="和家长一起去找找看！"}
-$("newRealWorld").addEventListener("click",()=>{currentRealTask=(currentRealTask+1)%realWorldTasks.length;$("realWorldPrompt").textContent=realWorldTasks[currentRealTask];$("realWorldFeedback").textContent="换一个任务，慢慢找一找。"});
-$("completeRealWorld").addEventListener("click",()=>{$("realWorldFeedback").textContent="真棒！你们一起完成了一次真实世界探索。";recordActivity("去家里找一找")});
-
-// Count special-game completions without scoring pressure.
-const oldAnimalSetup=setupAnimalGame;
-setupAnimalGame=function(){
- oldAnimalSetup();
- const buttons=$("animalChoices").querySelectorAll("button");
- buttons.forEach(b=>{
-  const original=b.onclick;
- });
-};
-
-renderStats();renderGames();
+const words=[{en:"apple",cn:"苹果",img:library.fruits[0].img},{en:"banana",cn:"香蕉",img:library.fruits[1].img},{en:"cat",cn:"小猫",img:library.animals[0].img},{en:"dog",cn:"小狗",img:library.animals[1].img},{en:"ball",cn:"球",img:library.objects[0].img},{en:"tree",cn:"树",img:library.nature[0].img}];
+function drawEnglish(){let set=words.slice(0,selectedAge===1?3:6);$("playArea").innerHTML=`<div class="prompt">点图片，听一听英文怎么说</div><div class="choices" id="words"></div>`;set.forEach(w=>{let b=document.createElement("button");b.className="choice";b.innerHTML=`<img src="${w.img}" alt="${w.cn}"><b>${w.en}<br><small>${w.cn}</small></b>`;b.onclick=()=>{speak(w.en,"en-US");$("feedback").textContent=w.en+" · "+w.cn};$("words").appendChild(b)});$("gameActions").appendChild(button("再听一次","secondary",()=>speak(set[0].en,"en-US")))}
+function drawShape(){let shapes=[{name:"圆形",sym:"●",desc:"圆圆的，像球"},{name:"方形",sym:"■",desc:"四四方方，像盒子"},{name:"三角形",sym:"▲",desc:"有三个角，像屋顶"}];$("playArea").innerHTML=`<div class="prompt">点一点你看到的形状</div><div class="choices" id="shapes"></div>`;shapes.forEach((s,i)=>{let b=button("","choice",()=>{$("feedback").textContent=s.name+"！"+s.desc;record(current.title)});b.innerHTML=`<div style="font-size:65px;color:${["#b87957","#6c896f","#7b8ea0"][i]};padding:15px">${s.sym}</div><b>${s.name}</b>`;$("shapes").appendChild(b)})}
+function drawPairs(memory){let pool=[library.animals[0],library.animals[1],library.animals[2]];let chosen=pool.slice(0,selectedAge===1?2:3);let deck=[...chosen,...chosen].sort(()=>Math.random()-.5);let first=null,lock=false,found=0;$("playArea").innerHTML=`<div class="prompt">${memory?"点开卡片，记住动物的位置，再找出相同伙伴":"找到两张一样的图片"}</div><div class="match-grid" id="matchGrid"></div>`;deck.forEach((x,i)=>{let b=button("","match-card",()=>{if(lock||b.classList.contains("found")||b===first)return;if(memory&&!b.dataset.revealed){b.dataset.revealed="1";b.innerHTML=`<img src="${x.img}" alt="${x.name}"><b>${x.name}</b>`;b.classList.add("selected");if(!first){first=b;$("feedback").textContent="记住它的位置，再点另一张卡片。";return}if(first.dataset.key===b.dataset.key){found++;first.classList.add("found");b.classList.add("found");$("feedback").textContent="记忆成功，找到一对啦！";record(current.title);first=null;if(found===chosen.length)$("feedback").textContent="全部找到啦！一起击个掌。"}else{lock=true;$("feedback").textContent="这次不是同一只，再记一记。";let prev=first;setTimeout(()=>{[prev,b].forEach(el=>{el.dataset.revealed="";el.classList.remove("selected");el.innerHTML="<div style='font-size:44px;padding:28px'>🌿</div><b>点开卡片</b>"});first=null;lock=false},900)}return}if(memory)return;b.classList.add("found");if(!first){first=b;$("feedback").textContent="再找一张一样的。";return}if(first.dataset.key===b.dataset.key){found++;$("feedback").textContent="配对成功！";record(current.title);first=null;if(found===chosen.length)$("feedback").textContent="全部找到啦！一起击个掌。"}else{lock=true;$("feedback").textContent="这两张不一样，再观察一下。";let prev=first;setTimeout(()=>{prev.classList.remove("found");b.classList.remove("found");first=null;lock=false},800)}});b.dataset.key=x.key;b.innerHTML=memory?`<div style="font-size:44px;padding:28px">🌿</div><b>点开卡片</b>`:`<img src="${x.img}" alt="${x.name}"><b>${x.name}</b>`;$("matchGrid").appendChild(b)})}
+function drawChoice(kind,q){let pool=library[kind],target=pick(pool),opts=[target,...pool.filter(x=>x!==target).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);let prompt=current.type==="fruit"?"找一找："+target.name:current.type==="home"?"这是什么生活用品？":current.type==="vehicle"?"找出："+target.name:"找一找："+target.name;makeChoices(opts,target,prompt)}
+function drawColor(){let pool=[{name:"红色",key:"red",img:library.fruits[0].img},{name:"黄色",key:"yellow",img:library.fruits[1].img},{name:"绿色",key:"green",img:library.nature[0].img}];let t=pick(pool);let opts=[...pool].sort(()=>Math.random()-.5);$("playArea").innerHTML=`<div class="prompt">找一找主要呈现${t.name}的照片</div><div class="choices" id="choices"></div>`;opts.forEach(x=>{let b=button("","choice",()=>{if(x===t){b.classList.add("correct");$("feedback").textContent="发现"+t.name+"啦！";record(current.title)}else{$("feedback").textContent="换一张看看。";b.classList.add("wrong")}});b.innerHTML=`<img src="${x.img}" alt="${x.name}"><b>${x.name}</b>`;$("choices").appendChild(b)})}
+function drawSize(){let a=library.animals[0],b=library.animals[3];$("playArea").innerHTML=`<div class="prompt">哪一个动物通常更大？</div><div class="choices" id="choices"></div>`;[a,b].forEach(x=>{let el=button("","choice",()=>{if(x===b){el.classList.add("correct");$("feedback").textContent="大象通常比小猫大很多！";record(current.title)}else{$("feedback").textContent="再想想看，哪一种动物更高大？";el.classList.add("wrong")}});el.innerHTML=`<img src="${x.img}"><b>${x.name}</b>`;$("choices").appendChild(el)})}
+function drawSort(){let groups=[{name:"动物",items:library.animals.slice(0,3)},{name:"水果",items:library.fruits.slice(0,3)}];let group=pick(groups),target=pick(group.items);let opts=[target,...(group.name==="动物"?library.fruits:library.animals).slice(0,2)].sort(()=>Math.random()-.5);makeChoices(opts,target,"哪一张属于："+group.name+"？")}
+function drawCount(){let n=selectedAge===5?Math.floor(Math.random()*7)+4:Math.floor(Math.random()*4)+2;let item=pick(library.fruits);$("playArea").innerHTML=`<div class="prompt">数一数，一共有几个？</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0">${Array.from({length:n},()=>`<img src="${item.img}" style="width:58px;height:58px;object-fit:cover;border-radius:12px">`).join("")}</div><div class="choices" id="nums"></div>`;let nums=[n,n+1,Math.max(1,n-1)].sort(()=>Math.random()-.5);nums.forEach(x=>{let b=button(String(x),"choice",()=>{if(x===n){b.classList.add("correct");$("feedback").textContent="数对啦！一共有 "+n+" 个。";record(current.title)}else{$("feedback").textContent="再用手指一个一个数数看。";b.classList.add("wrong")}});$("nums").appendChild(b)})}
+function drawPattern(){let a=["●","■","●","■","●"];$("playArea").innerHTML=`<div class="prompt">观察规律，接下来应该是什么？</div><div style="display:flex;justify-content:center;gap:13px;font-size:38px;padding:20px">${a.map(x=>`<span>${x}</span>`).join("")}<span style="color:#b88760">?</span></div><div class="choices" id="pat"></div>`;["●","▲","■"].forEach(x=>{let b=button(x,"choice",()=>{if(x==="■"){b.classList.add("correct");$("feedback").textContent="发现规律啦：圆形、方形交替出现。";record(current.title)}else{$("feedback").textContent="再看一看前面的排列。";b.classList.add("wrong")}});$("pat").appendChild(b)})}
+function drawStory(){let scene=pick([{img:library.nature[0].img,txt:"小兔来到森林里，看到一棵大树。接下来它可能会做什么？",opts:["在树下休息","开飞机","煮一锅汤"]},{img:library.nature[2].img,txt:"小朋友来到海边，看见蓝蓝的海。接下来可以做什么？",opts:["和家长在安全的沙滩观察贝壳","爬到很高的树上","在马路上踢球"]}]);$("playArea").innerHTML=`<div class="story-scene"><img src="${scene.img}"><div class="story-text">${scene.txt}</div></div><div class="story-choices" id="storyOpts"></div>`;scene.opts.forEach((x,i)=>{$("storyOpts").appendChild(button(x,"secondary",()=>{$("feedback").textContent=i===0?"这是一个很棒的想法！也可以讲讲你自己的故事。":"再想一想，怎样做更合适、更安全？";if(i===0)record(current.title)}))})}
+function drawNature(){let pool=library.nature;let t=pick(pool);let opts=[t,...pool.filter(x=>x!==t).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);makeChoices(opts,t,"找出："+t.name)}
+function drawLogic(){let q=[{q:"下雨天出门，哪一件东西可以帮助挡雨？",items:[library.objects[0],{name:"雨伞",key:"umbrella",img:img("photo-1527489377706-5bf97e608852")},library.objects[1]],ans:"umbrella"}];let x=q[0];$("playArea").innerHTML=`<div class="prompt">${x.q}</div><div class="choices" id="logic"></div>`;x.items.forEach(it=>{let b=button("","choice",()=>{if(it.key===x.ans){b.classList.add("correct");$("feedback").textContent="想到了实用的办法！";record(current.title)}else{$("feedback").textContent="再想一想，什么东西可以挡雨？"}});b.innerHTML=`<img src="${it.img}"><b>${it.name}</b>`;$("logic").appendChild(b)})}
+$("backBtn").onclick=()=>{stopSong();$("gamePanel").classList.remove("show");$("games").style.display="grid";$("games").scrollIntoView({behavior:"smooth",block:"start"})};
+$("ageTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{stopSong();selectedAge=+b.dataset.age;$("gamePanel").classList.remove("show");$("games").style.display="grid";renderGames()});
+$("exploreBtn").onclick=()=>$("ageTabs").scrollIntoView({behavior:"smooth",block:"center"});
+$("voiceToggle").onclick=()=>{voice=!voice;$("voiceToggle").textContent=voice?"🔊 语音开":"🔇 语音关";$("voiceSetting").checked=voice;if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel()};
+$("voiceSetting").onchange=e=>{voice=e.target.checked;$("voiceToggle").textContent=voice?"🔊 语音开":"🔇 语音关"};
+$("parentToggle").onclick=()=>{$("parentPanel").classList.toggle("show");if($("parentPanel").classList.contains("show"))$("parentPanel").scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("aboutBtn").onclick=()=>$("parentPanel").scrollIntoView({behavior:"smooth",block:"start"});
+$("clearData").onclick=()=>{if(confirm("确定清除本机的探索记录吗？")){["bww_played","bww_stars","bww_log","bww_first"].forEach(k=>safeStore.removeItem(k));played=0;stars=0;log=[];safeStore.setItem("bww_first",Date.now());renderMetrics();renderParent()}};
+$("motionSetting").onchange=e=>{document.documentElement.style.scrollBehavior=e.target.checked?"auto":"smooth"};
+window.addEventListener("error",e=>{const f=$("feedback");if(f)f.textContent="页面遇到小问题，请刷新后再试。";});
+if(!safeStore.getItem("bww_first"))safeStore.setItem("bww_first",Date.now());
+renderMetrics();renderParent();renderGames();
 </script>
 </body></html>
